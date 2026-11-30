@@ -1,3 +1,8 @@
+<?php
+// Connect to the database using the shared settings file
+require_once("settings.php");
+$conn = @mysqli_connect($host, $user, $pwd, $sql_db);
+?>
 <!DOCTYPE html>
 <html lang="en">
 
