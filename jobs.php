@@ -157,12 +157,11 @@ if (!$conn) {
                     <?php print_list($job["preferable_req"], "ul"); ?>
                 </section>
                 <p class="apply-link">
-                    <a class="button" href="apply.php?ref=<?php echo urlencode($job["job_ref"]); ?>">Apply for <?php echo $title; ?></a>
+                    <a class="button" href="apply.php?ref=<?php echo $ref; ?>">Apply for <?php echo $title; ?></a>
                 </p>
             </article>
 <?php
         }
-        mysqli_free_result($result);
     } else {
         echo "<p>There are no job openings at the moment. Please check back soon.</p>";
     }
