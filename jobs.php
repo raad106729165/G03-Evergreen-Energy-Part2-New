@@ -89,7 +89,7 @@ $conn = @mysqli_connect($host, $user, $pwd, $sql_db);
             </p>
         </aside>
 
-        <!-- Available job opportunities -->
+        <!-- Available job opportunities, loaded from the jobs table -->
         <section class="job-listings">
 
             <h2>Current Job Opportunities</h2>
@@ -98,230 +98,74 @@ $conn = @mysqli_connect($host, $user, $pwd, $sql_db);
                 matches your experience, skills and interests.
             </p>
 
-            <!-- Job 1: Front-End Web Developer -->
-            <article class="job-card">
-                <h3>Front-End Web Developer</h3>
-                <section>
-                    <h4>Position Details</h4>
-                    <dl class="job-details">
-                        <dt>Reference Number:</dt>
-                        <dd>WD101</dd>
-                        <dt>Salary:</dt>
-                        <dd>AUD $85,000 to $100,000 per year, plus superannuation</dd>
-                        <dt>Reporting Line:</dt>
-                        <dd>Head of Digital Platforms</dd>
-                    </dl>
-                </section>
-                <section>
-                    <h4>About the Role</h4>
-                    <p>
-                        Build and maintain our public websites so people can
-                        learn about our clean energy solutions, follow our
-                        solar and wind projects, and join community programs.
-                        You will turn designs into fast, accessible and
-                        responsive web pages.
-                    </p>
-                </section>
-                <section>
-                    <h4>Key Responsibilities</h4>
-                    <ol>
-                        <li>Build responsive web pages from design mock-ups using semantic HTML5 and CSS3.</li>
-                        <li>Keep project information pages up to date, including project locations, capacity and progress.</li>
-                        <li>Make sure pages follow WCAG 2.2 AA guidelines so people with disabilities can use them.</li>
-                        <li>Improve page speed and reduce unnecessary resource use through lightweight code and optimised images.</li>
-                        <li>Use Git and GitHub to manage code and review teammates' work.</li>
-                        <li>Work with designers and the communications team on public campaigns.</li>
-                    </ol>
-                </section>
-                <section>
-                    <h4>Essential Requirements</h4>
-                    <ul>
-                        <li>Bachelor's degree in IT, Computer Science or a related field, or equivalent experience.</li>
-                        <li>At least two years of front-end development experience.</li>
-                        <li>Strong skills in HTML5, CSS3 and responsive design.</li>
-                        <li>Working knowledge of web accessibility standards.</li>
-                        <li>Experience with Git version control.</li>
-                    </ul>
-                </section>
-                <section>
-                    <h4>Preferable Requirements</h4>
-                    <ul>
-                        <li>Experience with JavaScript frameworks such as React or Vue.</li>
-                        <li>Knowledge of sustainable web design practices.</li>
-                        <li>Experience with a content management system such as WordPress.</li>
-                        <li>Interest in renewable energy or climate action.</li>
-                    </ul>
-                </section>
-                <p class="apply-link">
-                    <a class="button" href="apply.php">Apply for Front-End Web Developer</a>
-                </p>
-            </article>
+<?php
+if (!$conn) {
+    // Database could not be reached
+    echo "<p>Sorry, job listings are unavailable right now. Please try again later.</p>";
+} else {
+    $query  = "SELECT * FROM jobs ORDER BY job_ref";
+    $result = mysqli_query($conn, $query);
 
-            <!-- Job 2: UX/UI Designer -->
+    if ($result && mysqli_num_rows($result) > 0) {
+        // One job card for each row in the jobs table
+        while ($job = mysqli_fetch_assoc($result)) {
+            $ref   = htmlspecialchars($job["job_ref"]);
+            $title = htmlspecialchars($job["title"]);
+?>
             <article class="job-card">
-                <h3>UX/UI Designer</h3>
+                <h3><?php echo $title; ?></h3>
                 <section>
                     <h4>Position Details</h4>
                     <dl class="job-details">
                         <dt>Reference Number:</dt>
-                        <dd>UX202</dd>
+                        <dd><?php echo $ref; ?></dd>
                         <dt>Salary:</dt>
-                        <dd>AUD $90,000 to $110,000 per year, plus superannuation</dd>
+                        <dd><?php echo htmlspecialchars($job["salary"]); ?></dd>
                         <dt>Reporting Line:</dt>
-                        <dd>Head of Digital Platforms</dd>
+                        <dd><?php echo htmlspecialchars($job["reporting_line"]); ?></dd>
                     </dl>
                 </section>
                 <section>
                     <h4>About the Role</h4>
-                    <p>
-                        Design clear, inclusive digital experiences that help
-                        the public understand clean energy and take part in
-                        community programs. You will research user needs and
-                        design layouts for our websites and engagement tools.
-                    </p>
+                    <p><?php echo htmlspecialchars($job["about_role"]); ?></p>
                 </section>
                 <section>
                     <h4>Key Responsibilities</h4>
                     <ol>
-                        <li>Run user research and usability testing with community members and customers.</li>
-                        <li>Create wireframes, prototypes and final designs for web pages and online forms.</li>
-                        <li>Design clear visual displays of energy data, including savings calculators and project dashboards.</li>
-                        <li>Maintain the company design system so pages look consistent and on-brand.</li>
-                        <li>Design for accessibility, including colour contrast, readable text and keyboard use.</li>
-                        <li>Hand finished designs over to developers and support them during implementation.</li>
+                    <?php foreach (explode("|", $job["responsibilities"]) as $item) {
+                        echo "<li>" . htmlspecialchars(trim($item)) . "</li>";
+                    } ?>
                     </ol>
                 </section>
                 <section>
                     <h4>Essential Requirements</h4>
                     <ul>
-                        <li>Degree in Design, Human-Computer Interaction or a related field.</li>
-                        <li>At least three years of UX/UI design experience.</li>
-                        <li>Skills in Figma or a similar design tool.</li>
-                        <li>A portfolio demonstrating user-centred design work.</li>
-                        <li>Understanding of inclusive and accessible design.</li>
+                    <?php foreach (explode("|", $job["essential_req"]) as $item) {
+                        echo "<li>" . htmlspecialchars(trim($item)) . "</li>";
+                    } ?>
                     </ul>
                 </section>
                 <section>
                     <h4>Preferable Requirements</h4>
                     <ul>
-                        <li>Experience designing data visualisations.</li>
-                        <li>Basic knowledge of HTML and CSS.</li>
-                        <li>Experience with community or public-sector engagement projects.</li>
-                        <li>Knowledge of the renewable energy industry.</li>
+                    <?php foreach (explode("|", $job["preferable_req"]) as $item) {
+                        echo "<li>" . htmlspecialchars(trim($item)) . "</li>";
+                    } ?>
                     </ul>
                 </section>
                 <p class="apply-link">
-                    <a class="button" href="apply.php">Apply for UX/UI Designer</a>
+                    <a class="button" href="apply.php">Apply for <?php echo $title; ?></a>
                 </p>
             </article>
-
-            <!-- Job 3: Renewable Energy Project Engineer -->
-            <article class="job-card">
-                <h3>Renewable Energy Project Engineer</h3>
-                <section>
-                    <h4>Position Details</h4>
-                    <dl class="job-details">
-                        <dt>Reference Number:</dt>
-                        <dd>RE201</dd>
-                        <dt>Salary:</dt>
-                        <dd>AUD $95,000 to $115,000 per year, plus superannuation</dd>
-                        <dt>Reporting Line:</dt>
-                        <dd>Director of Operations</dd>
-                    </dl>
-                </section>
-                <section>
-                    <h4>About the Role</h4>
-                    <p>
-                        Lead the design and implementation of solar and wind energy projects across Australia.
-                        You will work closely with contractors, local councils, and community groups to deliver
-                        sustainable energy solutions that reduce carbon emissions and improve energy efficiency.
-                    </p>
-                </section>
-                <section>
-                    <h4>Key Responsibilities</h4>
-                    <ol>
-                        <li>Design and oversee renewable energy installations including solar farms and wind turbines.</li>
-                        <li>Conduct feasibility studies and prepare technical reports for stakeholders.</li>
-                        <li>Ensure compliance with Australian energy regulations and safety standards.</li>
-                        <li>Collaborate with project managers and engineers to meet deadlines and budgets.</li>
-                        <li>Monitor system performance and recommend improvements.</li>
-                    </ol>
-                </section>
-                <section>
-                    <h4>Essential Requirements</h4>
-                    <ul>
-                        <li>Bachelor's degree in Electrical, Mechanical, or Renewable Energy Engineering.</li>
-                        <li>Minimum three years of project engineering experience.</li>
-                        <li>Strong knowledge of solar PV and wind energy systems.</li>
-                        <li>Excellent communication and teamwork skills.</li>
-                    </ul>
-                </section>
-                <section>
-                    <h4>Preferable Requirements</h4>
-                    <ul>
-                        <li>Experience with energy storage solutions.</li>
-                        <li>Knowledge of sustainable construction practices.</li>
-                        <li>Interest in community-based renewable projects.</li>
-                    </ul>
-                </section>
-                <p class="apply-link">
-                    <a class="button" href="apply.php">Apply for Renewable Energy Project Engineer</a>
-                </p>
-            </article>
-
-            <!-- Job 4: Data Analyst – Energy Systems -->
-            <article class="job-card">
-                <h3>Data Analyst – Energy Systems</h3>
-                <section>
-                    <h4>Position Details</h4>
-                    <dl class="job-details">
-                        <dt>Reference Number:</dt>
-                        <dd>DA301</dd>
-                        <dt>Salary:</dt>
-                        <dd>AUD $75,000 to $90,000 per year, plus superannuation</dd>
-                        <dt>Reporting Line:</dt>
-                        <dd>Head of Analytics</dd>
-                    </dl>
-                </section>
-                <section>
-                    <h4>About the Role</h4>
-                    <p>
-                        Analyse energy production and consumption data to help optimise renewable energy systems.
-                        You will provide insights that guide decision-making, improve efficiency, and support
-                        the company's mission of delivering affordable clean energy solutions.
-                    </p>
-                </section>
-                <section>
-                    <h4>Key Responsibilities</h4>
-                    <ol>
-                        <li>Collect and analyse data from solar, wind, and storage systems.</li>
-                        <li>Develop dashboards and reports for management and stakeholders.</li>
-                        <li>Identify trends and recommend strategies to improve efficiency.</li>
-                        <li>Work with engineers to validate system performance data.</li>
-                        <li>Ensure data accuracy and maintain secure databases.</li>
-                    </ol>
-                </section>
-                <section>
-                    <h4>Essential Requirements</h4>
-                    <ul>
-                        <li>Bachelor's degree in Data Science, Statistics, or a related field.</li>
-                        <li>Proficiency in SQL and data visualisation tools.</li>
-                        <li>Strong analytical and problem-solving skills.</li>
-                        <li>Ability to communicate insights clearly to non-technical audiences.</li>
-                    </ul>
-                </section>
-                <section>
-                    <h4>Preferable Requirements</h4>
-                    <ul>
-                        <li>Experience with Python or R for data analysis.</li>
-                        <li>Knowledge of renewable energy systems.</li>
-                        <li>Interest in sustainability and climate action.</li>
-                    </ul>
-                </section>
-                <p class="apply-link">
-                    <a class="button" href="apply.php">Apply for Data Analyst – Energy Systems</a>
-                </p>
-            </article>
+<?php
+        }
+        mysqli_free_result($result);
+    } else {
+        echo "<p>There are no job openings at the moment. Please check back soon.</p>";
+    }
+    mysqli_close($conn);
+}
+?>
 
         </section>
 
