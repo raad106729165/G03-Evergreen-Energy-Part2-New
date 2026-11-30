@@ -2,6 +2,18 @@
 // Connect to the database using the shared settings file
 require_once("settings.php");
 $conn = @mysqli_connect($host, $user, $pwd, $sql_db);
+
+// Prints a list stored as items separated by | in the database
+// $text = the text from the database, $tag = "ul" or "ol"
+function print_list($text, $tag)
+{
+    echo "<$tag>\n";
+    $items = explode("|", $text);
+    foreach ($items as $item) {
+        echo "<li>" . htmlspecialchars(trim($item)) . "</li>\n";
+    }
+    echo "</$tag>\n";
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -131,27 +143,15 @@ if (!$conn) {
                 </section>
                 <section>
                     <h4>Key Responsibilities</h4>
-                    <ol>
-                    <?php foreach (explode("|", $job["responsibilities"]) as $item) {
-                        echo "<li>" . htmlspecialchars(trim($item)) . "</li>";
-                    } ?>
-                    </ol>
+                    <?php print_list($job["responsibilities"], "ol"); ?>
                 </section>
                 <section>
                     <h4>Essential Requirements</h4>
-                    <ul>
-                    <?php foreach (explode("|", $job["essential_req"]) as $item) {
-                        echo "<li>" . htmlspecialchars(trim($item)) . "</li>";
-                    } ?>
-                    </ul>
+                    <?php print_list($job["essential_req"], "ul"); ?>
                 </section>
                 <section>
                     <h4>Preferable Requirements</h4>
-                    <ul>
-                    <?php foreach (explode("|", $job["preferable_req"]) as $item) {
-                        echo "<li>" . htmlspecialchars(trim($item)) . "</li>";
-                    } ?>
-                    </ul>
+                    <?php print_list($job["preferable_req"], "ul"); ?>
                 </section>
                 <p class="apply-link">
                     <a class="button" href="apply.php">Apply for <?php echo $title; ?></a>
