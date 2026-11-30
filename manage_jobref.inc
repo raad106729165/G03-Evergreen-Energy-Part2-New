@@ -40,6 +40,25 @@ function jobref_handle($conn, &$msg)
         return $result;
     }
 
+    // Delete all EOIs for one job reference (only if the confirm box is ticked)
+    if ($_POST["action"] === "delete_by_ref") {
+        if (!isset($_POST["confirm_delete"])) {
+            $msg = "<p>Please tick the confirm box before deleting applications.</p>";
+            return null;
+        }
+        $stmt = mysqli_prepare($conn, "DELETE FROM eoi WHERE job_ref = ?");
+        mysqli_stmt_bind_param($stmt, "s", $ref);
+        mysqli_stmt_execute($stmt);
+        $deleted = mysqli_stmt_affected_rows($stmt);
+
+        if ($deleted === 0) {
+            $msg = "<p>No applications found for job reference " . htmlspecialchars($ref) . ". Nothing was deleted.</p>";
+        } else {
+            $msg = "<p>Deleted " . $deleted . " application(s) for job reference " . htmlspecialchars($ref) . ".</p>";
+        }
+        return null;
+    }
+
     return null;
 }
 
@@ -55,6 +74,15 @@ function jobref_forms()
             <label for="list_ref">Job reference:</label>
             <input type="text" id="list_ref" name="job_ref">
             <input type="submit" value="List EOIs">
+        </form>
+
+        <form method="post" action="manage.php">
+            <input type="hidden" name="action" value="delete_by_ref">
+            <label for="delete_ref">Job reference:</label>
+            <input type="text" id="delete_ref" name="job_ref">
+            <input type="checkbox" id="confirm_delete" name="confirm_delete" value="yes">
+            <label for="confirm_delete">I confirm I want to delete all applications for this job reference</label>
+            <input type="submit" value="Delete EOIs">
         </form>
     </section>
 <?php
