@@ -154,7 +154,7 @@ if (!$conn) {
                     <?php print_list($job["preferable_req"], "ul"); ?>
                 </section>
                 <p class="apply-link">
-                    <a class="button" href="apply.php">Apply for <?php echo $title; ?></a>
+                    <a class="button" href="apply.php?ref=<?php echo urlencode($job["job_ref"]); ?>">Apply for <?php echo $title; ?></a>
                 </p>
             </article>
 <?php
