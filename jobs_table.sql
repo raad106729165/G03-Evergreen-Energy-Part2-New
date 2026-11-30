@@ -2,7 +2,8 @@
 -- Lists (responsibilities and requirements) are stored as items separated by |
 
 CREATE TABLE IF NOT EXISTS jobs (
-    job_ref          CHAR(5)      NOT NULL PRIMARY KEY,
+    job_id           INT          NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    job_ref          CHAR(5)      NOT NULL UNIQUE,
     title            VARCHAR(100) NOT NULL,
     salary           VARCHAR(100) NOT NULL,
     reporting_line   VARCHAR(100) NOT NULL,

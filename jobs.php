@@ -118,7 +118,7 @@ if (!$conn) {
     // Database could not be reached
     echo "<p>Sorry, job listings are unavailable right now. Please try again later.</p>";
 } else {
-    $query  = "SELECT * FROM jobs ORDER BY job_ref";
+    $query  = "SELECT * FROM jobs ORDER BY job_id";
     $result = mysqli_query($conn, $query);
 
     if ($result && mysqli_num_rows($result) > 0) {
