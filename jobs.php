@@ -1,6 +1,9 @@
 <?php
 // Connect to the database using the shared settings file
 require_once("settings.php");
+
+// stop mysqli from crashing the page so we can show our own message instead
+mysqli_report(MYSQLI_REPORT_OFF);
 $conn = @mysqli_connect($host, $user, $pwd, $sql_db);
 
 // Prints a list stored as items separated by | in the database
