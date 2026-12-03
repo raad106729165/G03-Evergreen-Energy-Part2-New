@@ -40,8 +40,8 @@ if (isset($_POST["action"])) {
 
     // 2. list EOIs by first name, last name or both
     if ($action == "name") {
-        $first_name = sanitise_input($_POST["first_name"]);
-        $last_name = sanitise_input($_POST["last_name"]);
+        $first_name = sanitise_input($_POST["first_name"] ?? "");
+        $last_name = sanitise_input($_POST["last_name"] ?? "");
         $first_name = mysqli_real_escape_string($conn, $first_name);
         $last_name = mysqli_real_escape_string($conn, $last_name);
 
@@ -58,10 +58,11 @@ if (isset($_POST["action"])) {
 
     // 3. change the status of an EOI
     if ($action == "status") {
-        $eoi_number = sanitise_input($_POST["eoi_number"]);
-        $status = sanitise_input($_POST["status"]);
+        $eoi_number = sanitise_input($_POST["eoi_number"] ?? "");
+        $status = sanitise_input($_POST["status"] ?? "");
 
-        if (!is_numeric($eoi_number)) {
+        // ctype_digit only accepts whole numbers like 12 (not 1.5 or 1e3)
+        if (!ctype_digit($eoi_number)) {
             $message = "Please enter a valid EOI number";
         } else if ($status != "New" && $status != "Current" && $status != "Final") {
             $message = "Please choose a valid status";
@@ -174,6 +175,8 @@ include "nav.inc";
               $address = $row["street"] . ", " . $row["suburb"] . " " . $row["state"] . " " . $row["postcode"];
 
               // e() escapes the text so nothing an applicant typed can run as code
+              // address and other skills were already escaped by process_eoi.php,
+              // so decode them first to avoid showing &amp; instead of &
               echo "<tr>";
               echo "<td>" . e($row["EOInumber"]) . "</td>";
               echo "<td>" . e($row["job_ref"]) . "</td>";
@@ -181,11 +184,11 @@ include "nav.inc";
               echo "<td>" . e($row["last_name"]) . "</td>";
               echo "<td>" . e($row["dob"]) . "</td>";
               echo "<td>" . e($row["gender"]) . "</td>";
-              echo "<td>" . e($address) . "</td>";
+              echo "<td>" . e(htmlspecialchars_decode($address)) . "</td>";
               echo "<td>" . e($row["email"]) . "</td>";
               echo "<td>" . e($row["phone"]) . "</td>";
-              echo "<td>" . e($skills) . "</td>";
-              echo "<td>" . e($row["other_skills"] ?? "") . "</td>";
+              echo "<td>" . e(trim($skills)) . "</td>";
+              echo "<td>" . e(htmlspecialchars_decode($row["other_skills"] ?? "")) . "</td>";
               echo "<td>" . e($row["status"]) . "</td>";
               echo "</tr>";
           }
@@ -199,4 +202,3 @@ include "nav.inc";
   ?>
     </main>
 <?php include "footer.inc"; ?>
-
