@@ -1,0 +1,21 @@
+# Load index.php when someone opens the folder
+DirectoryIndex index.php
+
+# Don't show a list of files when a folder has no index page
+Options -Indexes
+
+# Block browser access to include files and the SQL dump
+<FilesMatch "\.(inc|sql)$">
+    Require all denied
+</FilesMatch>
+
+# Block browser access to the database settings file
+<Files "settings.php">
+    Require all denied
+</Files>
+
+# Extra security headers (skipped if the module is not enabled)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
