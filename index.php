@@ -1,10 +1,22 @@
 <?php
-    /* Home page (by Redha Waseem). Shared header (with navigation) and footer come from include files. */
-    $pageTitle  = "Home | Evergreen Energy";
-    $bodyClass  = "home";                                       /* switches on the body.home rules in styles.css */
-    $extraStyle = ".join { border-left: 6px solid #7aa602; }";  /* this page's one internal style element */
-    include "header.inc";
+    /* Home page (by Redha Waseem). The shared header and footer come from include files. */
+    $current_page = 'index';   /* tells header.inc to highlight the Home link */
 ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sustainable Energy Solutions Company: clean energy projects and careers.">
+    <meta name="keywords" content="sustainable energy, renewable energy, solar, wind, clean energy, careers,solar panels, wind turbines, energy storage, sustainability, green technology, eco-friendly solutions">
+    <meta name="author" content="Group G03,Redha Waseem, Marwah Alhaj">
+    <title>Home | Evergreen Energy</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>.join { border-left: 6px solid #7aa602; }</style>
+</head>
+<body class="home">
+    <a href="#main" class="skip-link">Skip to main content</a>
+<?php include "header.inc"; ?>
 <main id="main" tabindex="-1">
     <div class="search-bar">
     <!-- Searches the live website with Google -->
