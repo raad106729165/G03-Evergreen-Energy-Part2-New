@@ -2,7 +2,7 @@
 // manage.php - page for the HR manager to view and manage EOIs
 
 // functions.inc (made by our group) starts the session and has
-// db_connect(), sanitise_input(), e() and require_login()
+// db_connect(), sanitise_input(), e(), require_login(), csrf_token() and csrf_valid()
 require_once "functions.inc";
 
 // only let a logged-in manager in; also logs them out after 15 minutes of no activity
@@ -26,7 +26,13 @@ if (isset($_POST["sort"])) {
     }
 }
 
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
+// CSRF check: every form on this page sends a secret token from the session.
+// A form submitted from another website will not have the right token, so it is rejected.
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])
+    && !csrf_valid($_POST["csrf_token"] ?? "")) {
+    $message = "Your session expired or the request was not valid. Please try again.";
+}
+else if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
     $action = $_POST["action"];
 
     // 1. list all EOIs
@@ -115,6 +121,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
     }
 }
 
+// the token printed into every form below
+$token = csrf_token();
+
 // same page setup as the other pages in our site
 $page_title   = "Manage EOIs";
 $body_class   = "manage";
@@ -135,6 +144,7 @@ include "nav.inc";
   <form method="post" action="manage.php">
     <fieldset>
       <legend>List all EOIs</legend>
+      <input type="hidden" name="csrf_token" value="<?php echo e($token); ?>">
       <label for="sort1">Sort by</label>
       <select name="sort" id="sort1">
         <option value="EOInumber">EOI number</option>
@@ -151,6 +161,7 @@ include "nav.inc";
   <form method="post" action="manage.php">
     <fieldset>
       <legend>List EOIs by job reference</legend>
+      <input type="hidden" name="csrf_token" value="<?php echo e($token); ?>">
       <label for="list_ref">Job reference</label>
       <input type="text" name="job_ref" id="list_ref" maxlength="5">
       <input type="hidden" name="action" value="list_by_ref">
@@ -161,6 +172,7 @@ include "nav.inc";
   <form method="post" action="manage.php">
     <fieldset>
       <legend>List EOIs by applicant name</legend>
+      <input type="hidden" name="csrf_token" value="<?php echo e($token); ?>">
       <label for="first_name">First name</label>
       <input type="text" name="first_name" id="first_name" maxlength="20">
       <label for="last_name">Last name</label>
@@ -179,6 +191,7 @@ include "nav.inc";
   <form method="post" action="manage.php">
     <fieldset>
       <legend>Change EOI status</legend>
+      <input type="hidden" name="csrf_token" value="<?php echo e($token); ?>">
       <label for="eoi_number">EOI number</label>
       <input type="text" name="eoi_number" id="eoi_number">
       <label for="status">New status</label>
@@ -195,6 +208,7 @@ include "nav.inc";
   <form method="post" action="manage.php">
     <fieldset>
       <legend>Delete EOIs by job reference</legend>
+      <input type="hidden" name="csrf_token" value="<?php echo e($token); ?>">
       <label for="delete_ref">Job reference</label>
       <input type="text" name="job_ref" id="delete_ref" maxlength="5">
       <input type="checkbox" name="confirm_delete" id="confirm_delete" value="yes">
