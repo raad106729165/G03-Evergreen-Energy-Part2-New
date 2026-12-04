@@ -18,14 +18,6 @@
     <a href="#main" class="skip-link">Skip to main content</a>
 <?php include "header.inc"; ?>
 <main id="main" tabindex="-1">
-    <div class="search-bar">
-    <!-- Searches the live website with Google -->
-    <form action="https://www.google.com/search" method="get" role="search">
-    <input type="hidden" name="as_sitesearch" value="raad106729165.github.io/G03-Sustainable-Energy-Solutions-Company">
-    <input type="search" name="q" placeholder="Search..." aria-label="Search this website">
-    <button type="submit">Search</button>
-  </form>
-</div>
 <section class="hero">
     <div class="hero-content">
      <h1>Power of Clean Energy</h1>
@@ -218,6 +210,7 @@
     <p>Every solar farm, wind farm and battery we build sits on Country that Aboriginal and Torres Strait Islander peoples have cared for over tens of thousands of years. Before a project begins, we seek the free, prior and informed consent of Traditional Owners, and we work with them on land use, cultural heritage protection, local jobs and shared benefits, because a clean energy future is only just if it respects the people and places it depends on.</p>
 </section>
     <p class="page-sources">Sources and acknowledgements: the image credits and HTML and CSS references for this site are listed on the <a href="about.php#ack-heading">About Us page</a>.</p>
+    <p class="page-sources">GitHub repository: <a href="https://github.com/raad106729165/G03-Evergreen-Energy-Part2-New">G03 Evergreen Energy Part 2 on GitHub</a></p>
 </main>
 
 <?php include "footer.inc"; ?>
