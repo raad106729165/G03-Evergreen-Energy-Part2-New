@@ -14,12 +14,8 @@ if (!$conn) {
     exit();
 }
 
-$message = "";   // messages from my forms (plain text)
-$msg = "";       // messages from manage_jobref.inc (already contains <p> tags)
+$message = "";   // message to show the manager (plain text, escaped when printed)
 $result = null;  // the rows to show in the table
-
-// list by job reference and delete by job reference are done by a teammate's file
-include "manage_jobref.inc";
 
 // sort field - only allow these columns
 $sort = "EOInumber";
@@ -30,7 +26,7 @@ if (isset($_POST["sort"])) {
     }
 }
 
-if (isset($_POST["action"])) {
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
     $action = $_POST["action"];
 
     // 1. list all EOIs
@@ -38,7 +34,48 @@ if (isset($_POST["action"])) {
         $result = mysqli_query($conn, "SELECT * FROM eoi ORDER BY $sort");
     }
 
-    // 2. list EOIs by first name, last name or both
+    // 2. list EOIs by job reference, or 3. delete EOIs by job reference
+    if ($action == "list_by_ref" || $action == "delete_by_ref") {
+        $ref = trim($_POST["job_ref"] ?? "");
+
+        // a job reference is exactly 5 letters or numbers, e.g. WD101
+        if (!preg_match("/^[A-Za-z0-9]{5}$/", $ref)) {
+            $message = "Please enter a valid job reference (5 letters or numbers, e.g. WD101)";
+        }
+
+        // list all EOIs for one job reference
+        else if ($action == "list_by_ref") {
+            $stmt = $conn->prepare("SELECT * FROM eoi WHERE job_ref = ? ORDER BY EOInumber");
+            $stmt->bind_param("s", $ref);
+            $stmt->execute();
+            $result = $stmt->get_result();
+
+            if (mysqli_num_rows($result) == 0) {
+                $message = "No applications found for job reference $ref";
+                $result = null;
+            } else {
+                $message = "Showing applications for job reference $ref";
+            }
+        }
+
+        // delete all EOIs for one job reference (only if the confirm box is ticked)
+        else if (!isset($_POST["confirm_delete"])) {
+            $message = "Please tick the confirm box before deleting applications";
+        } else {
+            $stmt = $conn->prepare("DELETE FROM eoi WHERE job_ref = ?");
+            $stmt->bind_param("s", $ref);
+            $stmt->execute();
+            $deleted = $stmt->affected_rows;
+
+            if ($deleted == 0) {
+                $message = "No applications found for job reference $ref. Nothing was deleted";
+            } else {
+                $message = "Deleted $deleted application(s) for job reference $ref";
+            }
+        }
+    }
+
+    // 4. list EOIs by first name, last name or both
     if ($action == "name") {
         $first_name = sanitise_input($_POST["first_name"] ?? "");
         $last_name = sanitise_input($_POST["last_name"] ?? "");
@@ -56,7 +93,7 @@ if (isset($_POST["action"])) {
         }
     }
 
-    // 3. change the status of an EOI
+    // 5. change the status of an EOI
     if ($action == "status") {
         $eoi_number = sanitise_input($_POST["eoi_number"] ?? "");
         $status = sanitise_input($_POST["status"] ?? "");
@@ -93,9 +130,6 @@ include "nav.inc";
   if ($message != "") {
       echo "<p>" . e($message) . "</p>";
   }
-  if ($msg != "") {
-      echo $msg;   // already safe: the teammate's file escapes the job reference
-  }
   ?>
 
   <form method="post" action="manage.php">
@@ -114,7 +148,15 @@ include "nav.inc";
     </fieldset>
   </form>
 
-  <?php jobref_forms(); ?>
+  <form method="post" action="manage.php">
+    <fieldset>
+      <legend>List EOIs by job reference</legend>
+      <label for="list_ref">Job reference</label>
+      <input type="text" name="job_ref" id="list_ref" maxlength="5">
+      <input type="hidden" name="action" value="list_by_ref">
+      <input type="submit" value="List EOIs">
+    </fieldset>
+  </form>
 
   <form method="post" action="manage.php">
     <fieldset>
@@ -150,8 +192,20 @@ include "nav.inc";
     </fieldset>
   </form>
 
+  <form method="post" action="manage.php">
+    <fieldset>
+      <legend>Delete EOIs by job reference</legend>
+      <label for="delete_ref">Job reference</label>
+      <input type="text" name="job_ref" id="delete_ref" maxlength="5">
+      <input type="checkbox" name="confirm_delete" id="confirm_delete" value="yes">
+      <label for="confirm_delete">I confirm I want to delete all applications for this job reference</label>
+      <input type="hidden" name="action" value="delete_by_ref">
+      <input type="submit" value="Delete EOIs">
+    </fieldset>
+  </form>
+
   <?php
-  // show the results in a table (from my forms or from manage_jobref.inc)
+  // show the results in a table
   if ($result) {
       if (mysqli_num_rows($result) == 0) {
           echo "<p>No EOIs found</p>";
@@ -194,7 +248,8 @@ include "nav.inc";
           }
           echo "</table>";
       }
-  } else if (isset($_POST["action"]) && $_POST["action"] == "all") {
+  } else if (isset($_POST["action"]) && ($_POST["action"] == "all" || $_POST["action"] == "name")
+             && $message == "") {
       echo "<p>Something went wrong with the query</p>";
   }
 
