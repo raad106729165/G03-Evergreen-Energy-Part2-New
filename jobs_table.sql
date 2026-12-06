@@ -6,15 +6,15 @@
 -- Lists (responsibilities and requirements) are stored as items separated by |
 
 CREATE TABLE IF NOT EXISTS jobs (
-    job_id           INT          NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    job_ref          CHAR(5)      NOT NULL UNIQUE,
-    title            VARCHAR(100) NOT NULL,
-    salary           VARCHAR(100) NOT NULL,
-    reporting_line   VARCHAR(100) NOT NULL,
-    about_role       TEXT         NOT NULL,
-    responsibilities TEXT         NOT NULL,
-    essential_req    TEXT         NOT NULL,
-    preferable_req   TEXT         NOT NULL
+    job_id           INT          NOT NULL AUTO_INCREMENT PRIMARY KEY,  -- automatic number, keeps the Part 1 order
+    job_ref          CHAR(5)      NOT NULL UNIQUE,  -- reference number, e.g. WD101
+    title            VARCHAR(100) NOT NULL,  -- job title
+    salary           VARCHAR(100) NOT NULL,  -- salary range as shown on the page
+    reporting_line   VARCHAR(100) NOT NULL,  -- who the role reports to
+    about_role       TEXT         NOT NULL,  -- "About the Role" paragraph
+    responsibilities TEXT         NOT NULL,  -- Key Responsibilities list
+    essential_req    TEXT         NOT NULL,  -- Essential Requirements list
+    preferable_req   TEXT         NOT NULL   -- Preferable Requirements list
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- The four job listings from the Part 1 jobs page
