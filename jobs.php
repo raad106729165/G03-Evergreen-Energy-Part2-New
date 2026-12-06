@@ -1,4 +1,14 @@
 <?php
+/*
+ * File: jobs.php
+ * Author: Zainab Umar, Group G03
+ * Purpose: Job Description page. Loads every job from the jobs table
+ *          in the database and shows one job card for each job.
+ * Part 1: jobs.html written by Zainab Umar; the Renewable Energy Project
+ *         Engineer and Data Analyst job cards were added by Marwah.
+ * Part 2: converted to PHP and connected to the database by Zainab Umar.
+ */
+
 // Connect to the database using the shared settings file
 require_once("settings.php");
 
@@ -25,7 +35,7 @@ function print_list($text, $tag)
     <meta charset="UTF-8">
     <meta name="description" content="Explore career opportunities at Evergreen Energy Sustainable Energy Solutions.">
     <meta name="keywords" content="Evergreen Energy, jobs, renewable energy, web developer, UX/UI designer">
-    <meta name="author" content="Group 3">
+    <meta name="author" content="Zainab Umar, Group G03">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Jobs | Evergreen Energy</title>
@@ -48,26 +58,11 @@ function print_list($text, $tag)
 
     <a href="#main" class="skip-link">Skip to main content</a>
 
-    <!-- ===== Shared header and navigation (to be replaced by header.inc) ===== -->
-    <header id="site-header">
-        <nav class="nav-container" aria-label="Main navigation">
-            <a href="index.php" class="nav-brand">
-                <span class="nav-logo">
-                    <img src="images/logo.png" alt="" width="400" height="400">
-                </span>
-                <span class="brand-text">
-                    <span class="brand-name">Evergreen Energy</span>
-                    <span class="brand-tagline">Sustainable Energy Solutions</span>
-                </span>
-            </a>
-            <ul class="nav-links">
-                <li><a href="index.php">Home</a></li>
-                <li><a href="jobs.php" class="active" aria-current="page">Job Description</a></li>
-                <li><a href="apply.php">Apply</a></li>
-                <li><a href="about.php">About Us</a></li>
-            </ul>
-        </nav>
-    </header>
+    <?php
+    // Shared header and navigation, with "Job Description" highlighted
+    $current_page = "jobs";
+    include "header.inc";
+    ?>
 
     <main id="main">
 
@@ -191,45 +186,10 @@ if (!$conn) {
         <p class="page-sources">Sources and acknowledgements: the image credits and HTML and CSS references for this site are listed on the <a href="about.php#ack-heading">About Us page</a>.</p>
     </main>
 
-    <!-- ===== Shared footer (to be replaced by footer.inc) ===== -->
-    <footer id="site-footer">
-        <div class="footer-container">
-            <div class="footer-left">
-                <img src="images/evergreen-footer.png" alt="Evergreen Energy logo" class="footer-logo">
-                <p class="footer-motto">Sustainable energy for a greener future.</p>
-                <p class="footer-copy">&copy; 2026 Evergreen Energy | Group G03, COS10026 Web Technology Project</p>
-            </div>
-            <div class="footer-right">
-                <table class="footer-table">
-                    <tr>
-                        <th scope="col">Pages</th>
-                        <th scope="col">Quick Links</th>
-                        <th scope="col">Contact Us</th>
-                    </tr>
-                    <tr>
-                        <td><a href="index.php">Home</a></td>
-                        <td><a href="https://github.com/raad106729165/G03-Sustainable-Energy-Solutions-Company">GitHub repository</a></td>
-                        <td>Email: <a href="mailto:info@evergreenenergy.com">info@evergreenenergy.com</a></td>
-                    </tr>
-                    <tr>
-                        <td><a href="jobs.php">Job Description</a></td>
-                        <td><a href="https://dragqon.atlassian.net/jira/software/projects/G03/boards/4/backlog">Jira board</a></td>
-                        <td>Support: <a href="mailto:support@evergreenenergy.com">support@evergreenenergy.com</a></td>
-                    </tr>
-                    <tr>
-                        <td><a href="apply.php">Apply</a></td>
-                        <td><a href="https://raad106729165.github.io/G03-Sustainable-Energy-Solutions-Company/">Live website</a></td>
-                        <td>Phone: <a href="tel:+61390000000">+61 3 9000 0000</a></td>
-                    </tr>
-                    <tr>
-                        <td><a href="about.php">About Us</a></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                </table>
-            </div>
-        </div>
-    </footer>
+    <?php
+    // Shared footer
+    include "footer.inc";
+    ?>
 
 </body>
 </html>

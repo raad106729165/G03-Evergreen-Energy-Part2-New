@@ -1,4 +1,8 @@
--- Jobs table for jobs.php
+-- File: jobs_table.sql
+-- Author: Zainab Umar, Group G03
+-- Purpose: Creates the jobs table and adds the four job listings
+--          shown on jobs.php (WD101 and UX202 by Zainab Umar,
+--          RE201 and DA301 originally written by Marwah in Part 1).
 -- Lists (responsibilities and requirements) are stored as items separated by |
 
 CREATE TABLE IF NOT EXISTS jobs (
