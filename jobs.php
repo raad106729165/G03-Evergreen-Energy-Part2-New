@@ -16,6 +16,12 @@ require_once("settings.php");
 mysqli_report(MYSQLI_REPORT_OFF);
 $conn = @mysqli_connect($host, $user, $pwd, $sql_db);
 
+// The word typed in the search bar (jobs.php?search=...), empty if no search
+$search = "";
+if (isset($_GET["search"])) {
+    $search = trim($_GET["search"]);
+}
+
 // Prints a list stored as items separated by | in the database
 // $text = the text from the database, $tag = "ul" or "ol"
 function print_list($text, $tag)
@@ -108,15 +114,41 @@ function print_list($text, $tag)
                 matches your experience, skills and interests.
             </p>
 
+            <!-- Search bar: searches the jobs table in the database -->
+            <form class="job-search" method="get" action="jobs.php" role="search">
+                <label for="search">Search jobs:</label>
+                <input type="text" id="search" name="search" value="<?php echo htmlspecialchars($search); ?>" placeholder="e.g. developer, WD101, solar">
+                <input type="submit" value="Search">
+<?php if ($search != "") { ?>
+                <a href="jobs.php">Show all jobs</a>
+<?php } ?>
+            </form>
+
 <?php
 if (!$conn) {
     // Database could not be reached
     echo "<p>Sorry, job listings are unavailable right now. Please try again later.</p>";
 } else {
-    $query  = "SELECT * FROM jobs ORDER BY job_id";
-    $result = mysqli_query($conn, $query);
+    if ($search != "") {
+        // Search the title, reference and description columns.
+        // A prepared statement keeps the typed word from changing the SQL.
+        $like = "%" . $search . "%";
+        $stmt = $conn->prepare("SELECT * FROM jobs
+            WHERE title LIKE ? OR job_ref LIKE ? OR about_role LIKE ?
+               OR responsibilities LIKE ? OR essential_req LIKE ? OR preferable_req LIKE ?
+            ORDER BY job_id");
+        $stmt->bind_param("ssssss", $like, $like, $like, $like, $like, $like);
+        $stmt->execute();
+        $result = $stmt->get_result();
+    } else {
+        $query  = "SELECT * FROM jobs ORDER BY job_id";
+        $result = mysqli_query($conn, $query);
+    }
 
     if ($result && mysqli_num_rows($result) > 0) {
+        if ($search != "") {
+            echo "<p>Showing " . mysqli_num_rows($result) . " job(s) matching \"" . htmlspecialchars($search) . "\".</p>";
+        }
         // One job card for each row in the jobs table
         while ($job = mysqli_fetch_assoc($result)) {
             $ref   = htmlspecialchars($job["job_ref"]);
@@ -158,7 +190,11 @@ if (!$conn) {
 <?php
         }
     } else {
-        echo "<p>There are no job openings at the moment. Please check back soon.</p>";
+        if ($search != "") {
+            echo "<p>No jobs found for \"" . htmlspecialchars($search) . "\". Try another word, or <a href=\"jobs.php\">show all jobs</a>.</p>";
+        } else {
+            echo "<p>There are no job openings at the moment. Please check back soon.</p>";
+        }
     }
     mysqli_close($conn);
 }
