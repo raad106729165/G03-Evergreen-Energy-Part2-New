@@ -78,13 +78,6 @@ function e($value)
     return htmlspecialchars((string) $value, ENT_QUOTES, "UTF-8", false);
 }
 
-// Turns a newline-separated TEXT field into an array of list items.
-function lines_to_array($text)
-{
-    $items = preg_split('/\r\n|\r|\n/', (string) $text);
-    return array_values(array_filter(array_map("trim", $items), "strlen"));
-}
-
 /* ---------- Security helpers ---------- */
 
 // Returns the CSRF token for this session, creating it on first use.
@@ -118,34 +111,4 @@ function require_login()
         exit();
     }
     $_SESSION["last_activity"] = time();
-}
-
-/* ---------- Rendering ---------- */
-
-// Prints one job card from a row of the jobs table.
-function render_job_card($job)
-{
-    $sections = [
-        "responsibilities" => ["Key Responsibilities", "ol"],
-        "essential_reqs"   => ["Essential Requirements", "ul"],
-        "preferable_reqs"  => ["Preferable Requirements", "ul"],
-    ];
-    echo "<article class=\"job-card\" id=\"job-" . e($job["job_ref"]) . "\">\n";
-    echo "<h3>" . e($job["title"]) . "</h3>\n";
-    echo "<section>\n<h4>Position Details</h4>\n<dl class=\"job-details\">\n";
-    echo "<dt>Reference Number:</dt><dd>" . e($job["job_ref"]) . "</dd>\n";
-    echo "<dt>Salary:</dt><dd>" . e($job["salary"]) . "</dd>\n";
-    echo "<dt>Reporting Line:</dt><dd>" . e($job["reporting_line"]) . "</dd>\n";
-    echo "</dl>\n</section>\n";
-    echo "<section>\n<h4>About the Role</h4>\n<p>" . e($job["about_role"]) . "</p>\n</section>\n";
-    foreach ($sections as $field => $meta) {
-        echo "<section>\n<h4>" . $meta[0] . "</h4>\n<" . $meta[1] . ">\n";
-        foreach (lines_to_array($job[$field]) as $item) {
-            echo "<li>" . e($item) . "</li>\n";
-        }
-        echo "</" . $meta[1] . ">\n</section>\n";
-    }
-    echo "<p class=\"apply-link\"><a class=\"button\" href=\"apply.php?ref=" . urlencode($job["job_ref"]) . "\">Apply for "
-        . e($job["title"]) . "</a></p>\n";
-    echo "</article>\n";
 }
