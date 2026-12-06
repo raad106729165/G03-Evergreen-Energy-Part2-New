@@ -1,5 +1,5 @@
 <?php
-    /* Home page (by Redha Waseem). The shared header and footer come from include files. */
+    /* Home page (by Redha Waseem and Marwah Noor). The shared header and footer come from include files. */
     $current_page = 'index';   /* tells header.inc to highlight the Home link */
 ?>
 <!DOCTYPE html>
@@ -18,6 +18,14 @@
     <a href="#main" class="skip-link">Skip to main content</a>
 <?php include "header.inc"; ?>
 <main id="main" tabindex="-1">
+    <div class="search-bar">
+        <!-- Searches this website with Google once it is live on GitHub Pages -->
+        <form action="https://www.google.com/search" method="get" role="search">
+            <input type="hidden" name="as_sitesearch" value="raad106729165.github.io/G03-Sustainable-Energy-Solutions-Company">
+            <input type="search" name="q" placeholder="Search..." aria-label="Search this website">
+            <button type="submit">Search</button>
+        </form>
+    </div>
 <section class="hero">
     <div class="hero-content">
      <h1>Power of Clean Energy</h1>
