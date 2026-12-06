@@ -1,20 +1,18 @@
 <?php
 /*
- * apply.php - Job application (Expression of Interest) form.
- * Part 1 page by Hiba. Part 2: converted to PHP, posts to process_eoi.php.
- * All browser validation is switched off (novalidate, no required/pattern
- * attributes): every check happens on the server in process_eoi.php.
- * If the server finds errors, the form is shown again with the
- * applicant's answers and a list of what to fix.
+ * File: apply.php
+ * Author: Zainab Umar, Group G03
+ * Purpose: Job application (Expression of Interest) form. Posts to
+ *          process_eoi.php. All browser validation is switched off
+ *          (novalidate, no required/pattern attributes): every check
+ *          happens on the server in process_eoi.php. If the server finds
+ *          errors, the form is shown again with the applicant's answers
+ *          and a list of what to fix.
+ * Part 1: apply.html written by Hiba Imran.
+ * Part 2: converted to PHP by Zainab Umar.
  */
 require_once "functions.inc";
-$page_title       = "Apply";
-$page_description = "Apply for a job at Evergreen Energy. Complete our online application form.";
-$page_keywords    = "job application, careers, apply, Evergreen Energy, renewable energy";
-$page_author      = "Hiba Imran, Group G03";
-$body_class       = "apply";
-$current_page     = "apply";
-$page_style       = "        .form-intro { background-color: #eaf2ec; border-left: 6px solid #2f5d3f; padding: 10px; }";
+$current_page = "apply";   // tells header.inc to highlight "Apply" in the menu
 
 // Errors and previous answers come back from process_eoi.php through the session.
 $errors = $_SESSION["eoi_errors"] ?? [];
@@ -25,7 +23,7 @@ unset($_SESSION["eoi_errors"], $_SESSION["eoi_old"]);
 $job_options = [];
 $conn = db_connect();
 if ($conn) {
-    $result = mysqli_query($conn, "SELECT job_ref, title FROM jobs ORDER BY job_ref");
+    $result = mysqli_query($conn, "SELECT job_ref, title FROM jobs ORDER BY job_id");
     if ($result) {
         $job_options = mysqli_fetch_all($result, MYSQLI_ASSOC);
     }
@@ -59,9 +57,38 @@ $skills = [
 ];
 $old_skills = $old["skills"] ?? [];
 
-include "header.inc";
-include "nav.inc";
 ?>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Apply for a job at Evergreen Energy. Complete our online application form.">
+    <meta name="keywords" content="job application, careers, apply, Evergreen Energy, renewable energy">
+    <meta name="author" content="Zainab Umar and Hiba Imran, Group G03">
+
+    <title>Apply | Evergreen Energy</title>
+
+    <!-- External CSS stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Embedded CSS -->
+    <style>
+        .form-intro {
+            background-color: #eaf2ec;
+            border-left: 6px solid #2f5d3f;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body class="apply">
+
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <?php include "header.inc";   // shared header, already contains the navigation bar ?>
+
     <main id="main">
         <h1>Join Our Team</h1>
 
@@ -198,4 +225,7 @@ include "nav.inc";
         </section>
         <p class="page-sources">Sources and acknowledgements: the image credits and HTML and CSS references for this site are listed on the <a href="about.php#ack-heading">About Us page</a>.</p>
     </main>
-<?php include "footer.inc"; ?>
+    <?php include "footer.inc";   // shared footer ?>
+
+</body>
+</html>
