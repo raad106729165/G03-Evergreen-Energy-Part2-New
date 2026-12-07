@@ -71,7 +71,7 @@ $old_skills = $old["skills"] ?? [];
     <title>Apply | Evergreen Energy</title>
 
     <!-- External CSS stylesheet -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/styles.css">
 
     <!-- Embedded CSS -->
     <style>

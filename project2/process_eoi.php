@@ -128,7 +128,7 @@ if (empty($errors)) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Hiba Imran, Group G03">
   <title>Application | Evergreen Energy</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <?php include "header.inc"; ?>

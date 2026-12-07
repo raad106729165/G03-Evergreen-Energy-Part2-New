@@ -15,7 +15,7 @@
     <meta name="author" content="Rayahen Raad, Group G03">
     <title>About Us | Evergreen Energy</title>
     <!-- 1. EXTERNAL CSS: the one shared stylesheet for every page -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/styles.css">
     <!-- 2. INTERNAL (embedded) CSS: a <style> block used only on the About Us page -->
     <style>
         .slogan {

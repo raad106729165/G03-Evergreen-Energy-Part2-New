@@ -129,9 +129,17 @@ $token = csrf_token();
 $page_title   = "Manage EOIs";
 $body_class   = "manage";
 $current_page = "manage";   // not in the nav, so no link is highlighted
-include "header.inc";
-include "nav.inc";
 ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?php echo $page_title; ?> | Evergreen Energy</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="<?php echo $body_class; ?>">
+<?php include "header.inc"; ?>
     <main id="main">
   <h1>Manage EOIs</h1>
   <p>Logged in as <?php echo e($_SESSION["manager"]); ?> | <a href="logout.php">Log out</a></p>
@@ -272,3 +280,5 @@ include "nav.inc";
   ?>
     </main>
 <?php include "footer.inc"; ?>
+</body>
+</html>

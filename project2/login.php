@@ -88,9 +88,17 @@ $page_title   = "Manager Login";
 $page_description = "Login for Evergreen Energy HR managers.";
 $body_class   = "admin";
 $current_page = "";
-include "header.inc";
-include "nav.inc";
 ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?php echo $page_title; ?> | Evergreen Energy</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="<?php echo $body_class; ?>">
+<?php include "header.inc"; ?>
     <main id="main">
         <section class="login-box" aria-labelledby="login-heading">
             <h1 id="login-heading">HR Manager Login</h1>
@@ -118,3 +126,5 @@ include "nav.inc";
         </section>
     </main>
 <?php include "footer.inc"; ?>
+</body>
+</html>
