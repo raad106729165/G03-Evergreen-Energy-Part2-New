@@ -1,4 +1,5 @@
-<?php
+// settings.php - By Marwah.
+ <?php
 $host   = "localhost";
 $user   = "root";
 $pwd    = "";
