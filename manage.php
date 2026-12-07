@@ -50,6 +50,7 @@ else if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
         }
 
         // list all EOIs for one job reference
+        //"S" string as data not SQL, SQL injection not possible
         else if ($action == "list_by_ref") {
             $stmt = $conn->prepare("SELECT * FROM eoi WHERE job_ref = ? ORDER BY EOInumber");
             $stmt->bind_param("s", $ref);
