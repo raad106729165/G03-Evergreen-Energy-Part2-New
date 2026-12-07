@@ -10,6 +10,11 @@ if (!isset($_POST["jobref"])) {
 
 require_once "settings.php";
 
+// Session: used to send errors and answers back to apply.php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 // Sanitise: trim, strip slashes, escape HTML
 function clean($data) {
     return htmlspecialchars(stripslashes(trim($data)));
@@ -58,6 +63,19 @@ if (!isset($postcode_start[$state])) {
 if (!preg_match("/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i", $email)) $errors[] = "Enter a valid email address.";
 if (!preg_match("/^\d{8,12}$/", $phone))                     $errors[] = "Phone: 8 to 12 digits.";
 if (!is_array($skills) || count($skills) == 0)               $errors[] = "Tick at least one skill.";
+
+// Errors: go back to the form, showing the errors and keeping the answers
+if (!empty($errors)) {
+    $_SESSION["eoi_errors"] = $errors;
+    $_SESSION["eoi_old"] = [
+        "jobref" => $jobref, "firstname" => $firstname, "lastname" => $lastname,
+        "dob" => $dob, "gender" => $gender, "street" => $street, "suburb" => $suburb,
+        "state" => $state, "postcode" => $postcode, "email" => $email,
+        "phone" => $phone, "skills" => $skills, "otherskills" => $otherskills,
+    ];
+    header("Location: apply.php");
+    exit();
+}
 
 // Save to the database if there are no errors
 if (empty($errors)) {
