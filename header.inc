@@ -1,17 +1,27 @@
 <?php
-// header.inc - shared site header for every page.
-// Before including this file, set $current_page on the page to one of:
-// 'index', 'jobs', 'apply' or 'about', so the right link is highlighted.
-if (!isset($current_page)) {
-    $current_page = '';
+/*
+ * File:    header.inc
+ * Authors: Group G03 (navigation bar by Marwah & Rayahen Raad)
+ * Purpose: Shared site header and navigation bar for every page.
+ *          Highlights the page the visitor is on (class="active" +
+ *          aria-current) automatically - no setup needed on each page.
+ * Usage:   <?php include 'header.inc'; ?>
+ */
+
+// Which page is being viewed (e.g. "jobs.php")
+$nav_current = basename($_SERVER['PHP_SELF']);
+
+// process_eoi.php is part of applying, so keep "Apply" highlighted there too
+if ($nav_current === 'process_eoi.php') {
+    $nav_current = 'apply.php';
 }
 
-// Page file => link text
-$nav_items = [
-    'index' => 'Home',
-    'jobs'  => 'Job Description',
-    'apply' => 'Apply',
-    'about' => 'About Us',
+// Navigation links - file name => link text
+$nav_links = [
+    'index.php' => 'Home',
+    'jobs.php'  => 'Job Description',
+    'apply.php' => 'Apply',
+    'about.php' => 'About Us',
 ];
 ?>
 <header id="site-header">
@@ -27,11 +37,11 @@ $nav_items = [
             </span>
         </a>
         <ul class="nav-links">
-            <?php foreach ($nav_items as $page => $label): ?>
-                <?php if ($page === $current_page): ?>
-                    <li><a href="<?php echo $page; ?>.php" class="active" aria-current="page"><?php echo $label; ?></a></li>
+            <?php foreach ($nav_links as $file => $label): ?>
+                <?php if ($file === $nav_current): ?>
+                    <li><a href="<?php echo $file; ?>" class="active" aria-current="page"><?php echo $label; ?></a></li>
                 <?php else: ?>
-                    <li><a href="<?php echo $page; ?>.php"><?php echo $label; ?></a></li>
+                    <li><a href="<?php echo $file; ?>"><?php echo $label; ?></a></li>
                 <?php endif; ?>
             <?php endforeach; ?>
         </ul>
