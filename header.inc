@@ -22,6 +22,7 @@ $nav_links = [
     'jobs.php'  => 'Job Description',
     'apply.php' => 'Apply',
     'about.php' => 'About Us',
+    'login.php' => 'Login',
 ];
 ?>
 <header id="site-header">
