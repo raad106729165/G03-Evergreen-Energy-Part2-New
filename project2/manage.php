@@ -14,8 +14,9 @@ if (!$conn) {
     exit();
 }
 
-$message = "";   // message to show the manager (plain text, escaped when printed)
-$result = null;  // the rows to show in the table
+$message = "";          // message to show the manager (plain text, escaped when printed)
+$message_type = "error"; // "error" (red box) or "success" (green box)
+$result = null;         // the rows to show in the table
 
 // sort field - only allow these columns
 $sort = "EOInumber";
@@ -62,6 +63,7 @@ else if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
                 $result = null;
             } else {
                 $message = "Showing applications for job reference $ref";
+                $message_type = "success";
             }
         }
 
@@ -78,6 +80,7 @@ else if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
                 $message = "No applications found for job reference $ref. Nothing was deleted";
             } else {
                 $message = "Deleted $deleted application(s) for job reference $ref";
+                $message_type = "success";
             }
         }
     }
@@ -115,6 +118,7 @@ else if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
             mysqli_query($conn, $update_query);
             if (mysqli_affected_rows($conn) > 0) {
                 $message = "Status of EOI $eoi_number changed to $status";
+                $message_type = "success";
             } else {
                 $message = "EOI $eoi_number not found or already has that status";
             }
@@ -125,30 +129,36 @@ else if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
 // the token printed into every form below
 $token = csrf_token();
 
-// same page setup as the other pages in our site
-$page_title   = "Manage EOIs";
-$body_class   = "manage";
-$current_page = "manage";   // not in the nav, so no link is highlighted
+// header.inc uses this to highlight the current page in the nav.
+// manage.php is not in the nav, so no link is highlighted.
+$nav_current = "manage.php";
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $page_title; ?> | Evergreen Energy</title>
+    <meta name="description" content="HR manager page for viewing and managing expressions of interest (EOIs).">
+    <meta name="author" content="Group G03, Redha Waseem">
+    <title>Manage EOIs | Evergreen Energy</title>
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/manage-styles.css">
 </head>
-<body class="<?php echo $body_class; ?>">
+<body class="manage">
+    <a href="#main" class="skip-link">Skip to main content</a>
 <?php include "header.inc"; ?>
-    <main id="main">
+
+<main id="main">
   <h1>Manage EOIs</h1>
   <p>Logged in as <?php echo e($_SESSION["manager"]); ?> | <a href="logout.php">Log out</a></p>
 
   <?php
   if ($message != "") {
-      echo "<p>" . e($message) . "</p>";
+      echo "<p class=\"" . $message_type . "\">" . e($message) . "</p>";
   }
   ?>
+
+  <div class="manage-forms">
 
   <form method="post" action="manage.php">
     <fieldset>
@@ -223,22 +233,27 @@ $current_page = "manage";   // not in the nav, so no link is highlighted
       <input type="checkbox" name="confirm_delete" id="confirm_delete" value="yes">
       <label for="confirm_delete">I confirm I want to delete all applications for this job reference</label>
       <input type="hidden" name="action" value="delete_by_ref">
-      <input type="submit" value="Delete EOIs">
+      <input type="submit" value="Delete EOIs" class="danger">
     </fieldset>
   </form>
+
+  </div>
 
   <?php
   // show the results in a table
   if ($result) {
       if (mysqli_num_rows($result) == 0) {
-          echo "<p>No EOIs found</p>";
+          echo "<p class=\"error\">No EOIs found</p>";
       } else {
+          echo "<div class=\"table-wrap\">";
           echo "<table>";
-          echo "<tr>";
-          echo "<th>EOI Number</th><th>Job Ref</th><th>First Name</th><th>Last Name</th>";
-          echo "<th>Date of Birth</th><th>Gender</th><th>Address</th><th>Email</th>";
-          echo "<th>Phone</th><th>Skills</th><th>Other Skills</th><th>Status</th>";
-          echo "</tr>";
+          echo "<caption>Expressions of interest</caption>";
+          echo "<thead><tr>";
+          echo "<th scope=\"col\">EOI Number</th><th scope=\"col\">Job Ref</th><th scope=\"col\">First Name</th><th scope=\"col\">Last Name</th>";
+          echo "<th scope=\"col\">Date of Birth</th><th scope=\"col\">Gender</th><th scope=\"col\">Address</th><th scope=\"col\">Email</th>";
+          echo "<th scope=\"col\">Phone</th><th scope=\"col\">Skills</th><th scope=\"col\">Other Skills</th><th scope=\"col\">Status</th>";
+          echo "</tr></thead>";
+          echo "<tbody>";
 
           while ($row = mysqli_fetch_assoc($result)) {
               // put the ticked skills into one string
@@ -250,6 +265,9 @@ $current_page = "manage";   // not in the nav, so no link is highlighted
               if ($row["skill_teamwork"] == 1) { $skills .= "Teamwork "; }
 
               $address = $row["street"] . ", " . $row["suburb"] . " " . $row["state"] . " " . $row["postcode"];
+
+              // status badge class, e.g. status-new (only the 3 allowed values get a colour)
+              $status_class = "status status-" . strtolower($row["status"]);
 
               // e() escapes the text so nothing an applicant typed can run as code
               // address and other skills were already escaped by process_eoi.php,
@@ -266,19 +284,22 @@ $current_page = "manage";   // not in the nav, so no link is highlighted
               echo "<td>" . e($row["phone"]) . "</td>";
               echo "<td>" . e(trim($skills)) . "</td>";
               echo "<td>" . e(htmlspecialchars_decode($row["other_skills"] ?? "")) . "</td>";
-              echo "<td>" . e($row["status"]) . "</td>";
+              echo "<td><span class=\"" . e($status_class) . "\">" . e($row["status"]) . "</span></td>";
               echo "</tr>";
           }
+          echo "</tbody>";
           echo "</table>";
+          echo "</div>";
       }
   } else if (isset($_POST["action"]) && ($_POST["action"] == "all" || $_POST["action"] == "name")
              && $message == "") {
-      echo "<p>Something went wrong with the query</p>";
+      echo "<p class=\"error\">Something went wrong with the query</p>";
   }
 
   mysqli_close($conn);
   ?>
-    </main>
+</main>
+
 <?php include "footer.inc"; ?>
 </body>
 </html>
