@@ -19,13 +19,11 @@
 <?php include "header.inc"; ?>
 <main id="main" tabindex="-1">
     <div class="search-bar">
-        <!-- Searches this website with Google once it is live on GitHub Pages -->
-        <form action="https://www.google.com/search" method="get" role="search">
-            <input type="hidden" name="as_sitesearch" value="raad106729165.github.io/G03-Sustainable-Energy-Solutions-Company">
-            <input type="search" name="q" placeholder="Search..." aria-label="Search this website">
-            <button type="submit">Search</button>
-        </form>
-    </div>
+    <form action="jobs.php" method="get" role="search">
+        <input type="search" name="search" placeholder="Search jobs..." aria-label="Search jobs">
+        <button type="submit">Search</button>
+    </form>
+</div>
 <section class="hero">
     <div class="hero-content">
      <h1>Power of Clean Energy</h1>
