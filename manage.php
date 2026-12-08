@@ -133,6 +133,15 @@ $token = csrf_token();
 // Same variable name as index.php and login.php; manage.php is not
 // in the nav, so it is empty and no link is highlighted.
 $current_page = "";
+
+// prints the <option> tags for a sort dropdown and marks the one
+// that was just used as "selected", so the dropdown shows the real sort
+function sort_options($options, $current) {
+    foreach ($options as $value => $label) {
+        $selected = ($value == $current) ? " selected" : "";
+        echo "<option value=\"" . e($value) . "\"" . $selected . ">" . e($label) . "</option>\n";
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -167,11 +176,15 @@ $current_page = "";
       <input type="hidden" name="csrf_token" value="<?php echo e($token); ?>">
       <label for="sort1">Sort by</label>
       <select name="sort" id="sort1">
-        <option value="EOInumber">EOI number</option>
-        <option value="job_ref">Job reference</option>
-        <option value="first_name">First name</option>
-        <option value="last_name">Last name</option>
-        <option value="status">Status</option>
+        <?php
+        sort_options([
+            "EOInumber"  => "EOI number",
+            "job_ref"    => "Job reference",
+            "first_name" => "First name",
+            "last_name"  => "Last name",
+            "status"     => "Status"
+        ], $sort);
+        ?>
       </select>
       <input type="hidden" name="action" value="all">
       <input type="submit" value="List all">
@@ -199,9 +212,13 @@ $current_page = "";
       <input type="text" name="last_name" id="last_name" maxlength="20">
       <label for="sort3">Sort by</label>
       <select name="sort" id="sort3">
-        <option value="EOInumber">EOI number</option>
-        <option value="job_ref">Job reference</option>
-        <option value="status">Status</option>
+        <?php
+        sort_options([
+            "EOInumber" => "EOI number",
+            "job_ref"   => "Job reference",
+            "status"    => "Status"
+        ], $sort);
+        ?>
       </select>
       <input type="hidden" name="action" value="name">
       <input type="submit" value="Search">
