@@ -6,6 +6,7 @@
  *          Highlights the page the visitor is on (class="active" +
  *          aria-current) automatically - no setup needed on each page.
  * Usage:   <?php include 'header.inc'; ?>
+ * Converted to .inc File By: Marwah Nasir 
  */
 
 // Which page is being viewed (e.g. "jobs.php")

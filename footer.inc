@@ -1,5 +1,5 @@
 <?php
-// footer.inc - shared site footer for every page.
+// footer.inc - shared site footer for every page (Done by Marwah Nasir).
 
 // Page links: file => link text
 $footer_pages = [
@@ -7,6 +7,7 @@ $footer_pages = [
     'jobs.php'  => 'Job Description',
     'apply.php' => 'Apply',
     'about.php' => 'About Us',
+    'login.php' => 'Login',
 ];
 
 // Quick links: URL => link text
