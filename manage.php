@@ -130,8 +130,9 @@ else if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
 $token = csrf_token();
 
 // header.inc uses this to highlight the current page in the nav.
-// manage.php is not in the nav, so no link is highlighted.
-$nav_current = "manage.php";
+// Same variable name as index.php and login.php; manage.php is not
+// in the nav, so it is empty and no link is highlighted.
+$current_page = "";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -141,9 +142,8 @@ $nav_current = "manage.php";
     <meta name="description" content="HR manager page for viewing and managing expressions of interest (EOIs).">
     <meta name="author" content="Group G03, Redha Waseem">
     <title>Manage EOIs | Evergreen Energy</title>
-    <link rel="stylesheet" href="styles.css">
-        <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="manage-styles.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/manage-styles.css">
 </head>
 <body class="manage">
     <a href="#main" class="skip-link">Skip to main content</a>
@@ -213,7 +213,7 @@ $nav_current = "manage.php";
       <legend>Change EOI status</legend>
       <input type="hidden" name="csrf_token" value="<?php echo e($token); ?>">
       <label for="eoi_number">EOI number</label>
-      <input type="text" name="eoi_number" id="eoi_number">
+      <input type="number" name="eoi_number" id="eoi_number" min="1">
       <label for="status">New status</label>
       <select name="status" id="status">
         <option value="New">New</option>

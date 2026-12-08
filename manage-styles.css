@@ -1,7 +1,9 @@
 /* ---------------------------------------------------------------------
-   12. Manage page (manage.php, by Redha Waseem)
-       HR manager page: query forms plus EOI results table.
-       Scoped with <body class="manage">
+   manage-styles.css - Manage page (manage.php, by Redha Waseem)
+   HR manager page: query forms plus EOI results table.
+   Linked after styles.css on manage.php only.
+   Every rule is scoped with <body class="manage"> so nothing here
+   can affect the other pages.
    --------------------------------------------------------------------- */
 
 body.manage {
@@ -50,8 +52,9 @@ body.manage .manage-forms {
     margin-bottom: 32px;
 }
 
+/* No margin: the grid gap already spaces the cards */
 body.manage main form {
-    margin: 0 0 20px;
+    margin: 0;
 }
 
 /* Each form card */
@@ -136,15 +139,14 @@ body.manage main input[type="submit"]:hover {
     border-color: #2e7d46;
 }
 
-/* Attribute selector: the delete form's button is red to warn the manager */
-body.manage main form[action*="delete"] button,
-body.manage main button.danger {
+/* Attribute + class selector: the delete button is red to warn the manager */
+body.manage main input[type="submit"].danger {
     background-color: #b3261e;
     border-color: #b3261e;
 }
 
-body.manage main form[action*="delete"] button:hover,
-body.manage main button.danger:hover {
+body.manage main input[type="submit"].danger:hover,
+body.manage main input[type="submit"].danger:focus {
     background-color: #8c1d18;
     border-color: #8c1d18;
 }
@@ -178,8 +180,6 @@ body.manage main td {
 }
 
 body.manage main thead th {
-    position: sticky;
-    top: 0;
     color: #ffffff;
     background-color: #1e5631;
     white-space: nowrap;
