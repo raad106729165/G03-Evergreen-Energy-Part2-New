@@ -1,6 +1,15 @@
 <?php
     /* Home page (by Redha Waseem and Marwah Noor). The shared header and footer come from include files. */
     $current_page = 'index';   /* tells header.inc to highlight the Home link */
+        date_default_timezone_set('Australia/Melbourne');  /* company is in Australia */
+    $hour = (int) date('G');                            /* hour 0-23 */
+    if ($hour < 12) {
+        $greeting = 'Good morning';
+    } elseif ($hour < 18) {
+        $greeting = 'Good afternoon';
+    } else {
+        $greeting = 'Good evening';
+    }
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -17,13 +26,8 @@
 <body class="home">
     <a href="#main" class="skip-link">Skip to main content</a>
 <?php include "header.inc"; ?>
+     <p class="greeting" style="width: fit-content; margin: 1.25rem auto 0; padding: 0.6rem 1.6rem; background: #eef5e4; color: #155b36; border: 1px solid #7aa602; border-radius: 999px; font-size: 1.05rem; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);"><strong><?php echo $greeting; ?></strong>, welcome to Evergreen Energy. Today is <?php echo date('l, j F Y'); ?>.</p>
 <main id="main" tabindex="-1">
-    <div class="search-bar">
-    <form action="jobs.php" method="get" role="search">
-        <input type="search" name="search" placeholder="Search jobs..." aria-label="Search jobs">
-        <button type="submit">Search</button>
-    </form>
-</div>
 <section class="hero">
     <div class="hero-content">
      <h1>Power of Clean Energy</h1>
