@@ -1,4 +1,4 @@
-<?php require_once 'auth.inc'; ?>
+<?php require_once 'functions.inc'; ?>
 <!DOCTYPE html> 
 <!--
     about.php - About Us page for the Evergreen Energy website
