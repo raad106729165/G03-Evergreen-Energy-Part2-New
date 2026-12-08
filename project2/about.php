@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<?php require_once 'functions.inc'; ?>
+<!DOCTYPE html> 
 <!--
-    about.php - About Us page for the Evergreen Energy website (converted to php by Marwah)
-    Author:  Rayahen Raad (Team leader), Group G03
+    about.php - About Us page for the Evergreen Energy website
+    Author:  Rayahen Raad (Team leader), Group G03 (converted to PHP by Marwah)
     Unit:    COS10026 Web Technology Project
     Purpose: Introduces the group, its members, their roles and contributions
-
 -->
 <html lang="en">
 <head>
@@ -69,7 +69,8 @@
             <h2 id="glance-heading">Project at a Glance</h2>
             <ul class="team-stats">
                 <li><strong>5</strong> team members</li>
-                <li><strong>4</strong> web pages</li>
+                <li><strong>4</strong> main pages</li>
+                <li><strong>5</strong> database tables</li>
                 <li><strong>1</strong> shared stylesheet</li>
                 <li><strong>1</strong> GitHub repository</li>
             </ul>
@@ -91,42 +92,31 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <!-- 3. INLINE CSS: a style attribute that bolds the team leader's row -->
-                    <tr style="font-weight: bold;">
-                        <th>Rayahen Raad</th>
-                        <td><span class="student-id">106729165</span></td>
-                        <td>Team leader</td>
-                        <td>About Us page, shared stylesheet</td>
-                        <td><code>about.php</code></td>
-                    </tr>
-                    <tr>
-                        <th>Redha Waseem</th>
-                        <td><span class="student-id">106389158</span></td>
-                        <td>Team member</td>
-                        <td>Home page</td>
-                        <td><code>index.php</code></td>
-                    </tr>
-                    <tr>
-                        <th>Marwa Noor Nasir</th>
-                        <td><span class="student-id">106245690</span></td>
-                        <td>Team member</td>
-                        <td>Shared header and footer, assisted with redha</td>
-                        <td><code>header.inc</code>, <code>footer.inc</code></td>
-                    </tr>
-                    <tr>
-                        <th>Hiba Imran Ahmad</th>
-                        <td><span class="student-id">106246499</span></td>
-                        <td>Team member</td>
-                        <td>Job application page</td>
-                        <td><code>apply.php</code></td>
-                    </tr>
-                    <tr>
-                        <th>Zainab Umar</th>
-                        <td><span class="student-id">106194213</span></td>
-                        <td>Team member</td>
-                        <td>Job descriptions page</td>
-                        <td><code>jobs.php</code></td>
-                    </tr>
+                <?php
+                $conn = db_connect();
+                if (!$conn) {
+                    echo '<tr><td colspan="5">Member details are unavailable right now.</td></tr>';
+                } else {
+                    $result = mysqli_query($conn, "SELECT full_name, student_id, team_role, contribution, main_file FROM members ORDER BY member_id");
+                    while ($row = mysqli_fetch_assoc($result)) {
+                        // 3. INLINE CSS: a style attribute that bolds the team leader's row
+                        $style = ($row['team_role'] === 'Team leader') ? ' style="font-weight: bold;"' : '';
+
+                        // Show each file name in its own <code> tag, e.g. header.inc, footer.inc
+                        $files = array_map(function ($f) { return '<code>' . htmlspecialchars(trim($f)) . '</code>'; },
+                                           explode(',', $row['main_file']));
+
+                        echo '<tr' . $style . '>';
+                        echo '<th>' . htmlspecialchars($row['full_name']) . '</th>';
+                        echo '<td><span class="student-id">' . htmlspecialchars($row['student_id']) . '</span></td>';
+                        echo '<td>' . htmlspecialchars($row['team_role']) . '</td>';
+                        echo '<td>' . htmlspecialchars($row['contribution']) . '</td>';
+                        echo '<td>' . implode(', ', $files) . '</td>';
+                        echo '</tr>';
+                    }
+                    mysqli_close($conn);
+                }
+                ?>
                 </tbody>
             </table>
             </div>
@@ -136,7 +126,7 @@
             <h3>What Each of Us Built, in Our Own Words</h3>
             <dl class="contributions">
                 <dt>Rayahen Raad <span class="member-role">(team leader)</span></dt>
-                <dd>Built the About Us page and the shared stylesheet, owned the GitHub repository, and reviewed and merged each member's pull request into the main branch.</dd>
+                <dd>Built the About Us page and the shared stylesheet, owned the GitHub repository, and reviewed and merged each member's pull request into the main branch. In Part 2, built the customer and staff login pages, the logout page and the users database.</dd>
                 <dd class="member-quote">
                     <p class="quote-original" lang="ar" dir="rtl">
                         الي يزرع شجر وهو يدري ماراح يگعد بظلها، هذا على الأقل بدأ يفهم معنى الحياة.
@@ -145,7 +135,7 @@
                 </dd>
 
                 <dt>Redha</dt>
-                <dd>Built the Home page, including the hero banner, the projects and branch tables, the office locations and the team testimonial.</dd>
+                <dd>Built the Home page, including the hero banner, the projects and branch tables, the office locations and the team testimonial. In Part 2, built the HR manager page (<code>manage.php</code>).</dd>
                 <dd class="member-quote">
                     <p class="quote-original" lang="ur" dir="rtl">
                         ہر چیز ہے محوِ خود نمائی<br>
@@ -155,7 +145,7 @@
                 </dd>
 
                 <dt>Marwa</dt>
-                <dd>Designed the shared header, navigation bar and footer used on every page, and added the Renewable Energy Project Engineer and Data Analyst job listings and the Home page sustainability section.</dd>
+                <dd>Designed the shared header, navigation bar and footer used on every page, and added the Renewable Energy Project Engineer and Data Analyst job listings and the Home page sustainability section. In Part 2, converted the shared header, navigation bar and footer to PHP include files.</dd>
                 <dd class="member-quote">
                     <p class="quote-original" lang="ur" dir="rtl">
                         وقت تو وقت پر بدلتا ہے لیکن انسان کسی بھی وقت بدل سکتا ہے۔
@@ -165,8 +155,162 @@
                 </dd>
 
                 <dt>Hiba</dt>
-                <dd>Built the Job Application page: the form, its validation patterns and its Grid and Flexbox layout.</dd>
+                <dd>Built the Job Application page: the form, its validation patterns and its Grid and Flexbox layout. In Part 2, built the application processing page (<code>process_eoi.php</code>) and the EOI database table.</dd>
                 <dd class="member-quote">
                     <p class="quote-original" lang="ur" dir="rtl">
                         قدرت كا تحفظ، انسانيت كا تحفظ ہے
                     </p>
+                    <p class="quote-translation">English translation: <q>Protecting nature is protecting humanity.</q></p>
+                </dd>
+
+                <dt>Zainab</dt>
+                <dd>Built the Job Descriptions page, including the Front-End Web Developer and UX/UI Designer listings and the "Why Join Us?" aside. In Part 2, created the jobs database table and helped convert the Job Application page to PHP.</dd>
+                <dd class="member-quote">
+                    <p class="quote-original" lang="ur" dir="rtl">
+                        گر گر کر سنبھلنا ہی تو زندگی کا ہنر ہے،<br>
+                        منزل انہیں ملتی ہے جن کے حوصلوں میں اثر ہے۔
+                    </p>
+                    <p class="quote-translation">English translation: <q>The art of life is learning to rise after every fall; those with unwavering courage are the ones who reach their destination.</q></p>
+                </dd>
+            </dl>
+        </section>
+
+        <!-- ===== Fun facts ===== -->
+        <section aria-labelledby="facts-heading">
+            <h2 id="facts-heading">Fun Facts</h2>
+            <!-- Fun facts written for the team to check and edit -->
+            <div class="table-wrapper">
+            <table class="fun-facts">
+                <caption>A few things you might not know about Group G03</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Member</th>
+                        <th scope="col">Dream job</th>
+                        <th scope="col">Favourite coding snack</th>
+                        <th scope="col">Team superpower</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Rayahen</th>
+                        <td>Chief Technology Officer at a clean energy start-up</td>
+                        <td>Coffee and dark chocolate</td>
+                        <td>Merging five branches into main with (almost) no conflicts</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Redha</th>
+                        <td>Creative director for a climate campaign</td>
+                        <td>Salted popcorn</td>
+                        <td>Turning a blank page into a hero banner</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Marwa</th>
+                        <td>Lead brand designer</td>
+                        <td>Fresh strawberries</td>
+                        <td>Making four pages look like one website</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Hiba</th>
+                        <td>UX researcher</td>
+                        <td>Chocolate chip cookies</td>
+                        <td>Writing validation patterns that catch every typo</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Zainab</th>
+                        <td>Head of talent at a tech company</td>
+                        <td>Mixed nuts</td>
+                        <td>Writing job ads people actually want to read</td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
+        </section>
+
+        <!-- ===== Meet the team (company roles for the Evergreen Energy story) ===== -->
+        <section aria-labelledby="team-heading">
+            <h2 id="team-heading">Meet the Team</h2>
+            <figure class="group-photo">
+                <img src="images/group-photo.jpg" alt="Our Project Team: a collaborative team building a meaningful web experience. The five members of Group G03 stand together in front of a green Evergreen Energy background" width="1400" height="638">
+                <figcaption>Group G03, the team behind the Evergreen Energy website</figcaption>
+            </figure>
+            <div class="team-grid">
+            <div class="team-card leader">
+                <span class="avatar">R</span>
+                <h3>Rayahen, Technology Lead</h3>
+                <p>Rayahen drives Evergreen Energy's digital strategy and the growth of its technology team. With a background in software engineering and project management, Rayahen coordinates the company's digital platforms, from client monitoring tools to this website, and keeps technology aligned with the company's clean energy goals.</p>
+            </div>
+            <div class="team-card">
+                <span class="avatar">R</span>
+                <h3>Redha, Communications Lead</h3>
+                <p>Redha shapes how Evergreen Energy tells its story. Having worked alongside the engineering teams since the company's early projects, Redha knows the work inside out and turns technical achievements into clear, engaging public content.</p>
+            </div>
+            <div class="team-card">
+                <span class="avatar">M</span>
+                <h3>Marwa, Design Lead</h3>
+                <p>Marwa guides the visual identity of Evergreen Energy across print and digital. Working closely with Redha, Marwa makes sure every project update, campaign, and web page reflects the company accurately and looks the part.</p>
+            </div>
+            <div class="team-card">
+                <span class="avatar">Z</span>
+                <h3>Zainab, Talent Lead</h3>
+                <p>Zainab heads hiring across the company, with a current focus on building the new technology team. Zainab works with each department to define roles and find people whose skills fit both the job and the mission.</p>
+            </div>
+            <div class="team-card">
+                <span class="avatar">H</span>
+                <h3>Hiba, People Operations Lead</h3>
+                <p>Hiba manages the recruitment journey from application to onboarding. Hiba designed the company's application system to make applying simple and fair, and makes sure every new hire has a smooth start.</p>
+            </div>
+            </div>
+        </section>
+
+        <!-- ===== Teamwork ===== -->
+        <section aria-labelledby="teamwork-heading">
+            <h2 id="teamwork-heading">How We Worked Together</h2>
+            <ol class="workflow">
+                <li><strong>Plan:</strong> we agreed on the company, brand colours, logo and page list, and gave each member one page to own.</li>
+                <li><strong>Build:</strong> each member worked on their own branch in our shared GitHub repository, so nobody overwrote anyone else's work.</li>
+                <li><strong>Share:</strong> Marwa's header and footer and one shared stylesheet keep every page looking like one website.</li>
+                <li><strong>Merge:</strong> finished pages were merged into the main branch, then checked together for consistency and validation.</li>
+            </ol>
+        </section>
+
+        <!-- ===== Mission ===== -->
+        <section aria-labelledby="mission-heading">
+            <h2 id="mission-heading">Our Mission</h2>
+            <p class="mission">Evergreen Energy delivers clean, affordable energy and builds the technical talent to support it.</p>
+        </section>
+
+        <!-- ===== Acknowledgements ===== -->
+        <section aria-labelledby="ack-heading">
+            <h2 id="ack-heading">Sources and Acknowledgements</h2>
+            <ul>
+                <li>Evergreen Energy is a fictional company created for COS10026 at Swinburne University of Technology.</li>
+                <li>Page markup and CSS checked with the <a href="https://validator.w3.org/">W3C Markup Validation Service</a> and the <a href="https://jigsaw.w3.org/css-validator/">W3C CSS Validation Service</a>.</li>
+                <li>Logo: generated with Claude (Anthropic).</li>
+            </ul>
+
+            <!-- Image references (APA 7th) -->
+            <h3>Images</h3>
+            <ul class="references">
+                <li>DC Studio. (n.d.). <em>Photovoltaics plant coworkers brainstorming ways to improve solar cells efficiency. Solar panels factory research and development department staff members working on clean energy solutions, shot A</em> [Photograph]. Vecteezy. <a href="https://www.vecteezy.com/photo/79419485-photovoltaics-plant-coworkers-brainstorming-ways-to-improve-solar-cells-efficiency-solar-panels-factory-research-and-development-department-staff-members-working-on-clean-energy-solutions-shot-a">https://www.vecteezy.com/photo/79419485</a> (Home page, "Who are we?")</li>
+                <li>Europosters. (n.d.). <em>Solar energy panel, photovoltaic cell and wind turbine farm power generator in nature landscape for production of renewable green energy is friendly industry</em> [Poster]. <a href="https://www.europosters.ie/solar-energy-panel-photovoltaic-cell-and-wind-turbine-farm-power-generator-in-nature-landscape-for-production-of-renewable-green-energy-is-friendly-industry-f278385140">https://www.europosters.ie/solar-energy-panel-photovoltaic-cell-and-wind-turbine-farm-power-generator-in-nature-landscape-for-production-of-renewable-green-energy-is-friendly-industry-f278385140</a> (Home page banner)</li>
+                <li>Lonely Planet. (n.d.). <em>Sydney</em>. <a href="https://www.lonelyplanet.com/destinations/australia/new-south-wales/sydney">https://www.lonelyplanet.com/destinations/australia/new-south-wales/sydney</a> (Home page, Sydney office)</li>
+                <li>Munday, B. (2024, October 30). <em>Melbourne's skyline: Where to get the best views of the city</em>. Time Out Melbourne. <a href="https://www.timeout.com/melbourne/things-to-do/where-to-see-melbournes-city-skyline">https://www.timeout.com/melbourne/things-to-do/where-to-see-melbournes-city-skyline</a> (Home page, Melbourne office)</li>
+                <li>skynesher. (2024). <em>Team of architects working on plants at construction site</em> [Photograph]. iStock. <a href="https://www.istockphoto.com/photo/team-of-architects-working-on-plants-at-construction-site-gm2152308895-573328472">https://www.istockphoto.com/photo/team-of-architects-working-on-plants-at-construction-site-gm2152308895-573328472</a> (Home page, "What Do We Do?")</li>
+                <li>The Telegraph. (n.d.). <em>Brisbane guide</em>. <a href="https://www.telegraph.co.uk/travel/plan-your-australian-holiday/queensland/brisbane-guide/">https://www.telegraph.co.uk/travel/plan-your-australian-holiday/queensland/brisbane-guide/</a> (Home page, Brisbane office)</li>
+            </ul>
+
+            <!-- Websites used for HTML and CSS beyond the class content (APA 7th) -->
+            <h3>HTML and CSS References</h3>
+            <p>These websites were used for HTML and CSS beyond the class content on every page of this site: the Home, Job Description, Apply and About Us pages, and the shared navigation bar and footer.</p>
+            <ul class="references">
+                <li>MDN Web Docs. (n.d.). <em>MDN Web Docs</em>. Mozilla. <a href="https://developer.mozilla.org/">https://developer.mozilla.org/</a></li>
+                <li>W3Schools. (n.d.). <em>W3Schools online web tutorials</em>. <a href="https://www.w3schools.com/">https://www.w3schools.com/</a></li>
+                <!-- TODO: add the YouTube video you followed: Channel Name. (Year, Month Day). Video title [Video]. YouTube. URL -->
+            </ul>
+        </section>
+    </main>
+
+    <!-- ===== Shared footer (footer.inc) ===== -->
+    <?php include 'footer.inc'; ?>
+</body>
+</html>
