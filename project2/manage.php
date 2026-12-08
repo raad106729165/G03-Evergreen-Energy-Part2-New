@@ -130,8 +130,18 @@ else if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
 $token = csrf_token();
 
 // header.inc uses this to highlight the current page in the nav.
-// manage.php is not in the nav, so no link is highlighted.
-$nav_current = "manage.php";
+// Same variable name as index.php and login.php; manage.php is not
+// in the nav, so it is empty and no link is highlighted.
+$current_page = "";
+
+// prints the <option> tags for a sort dropdown and marks the one
+// that was just used as "selected", so the dropdown shows the real sort
+function sort_options($options, $current) {
+    foreach ($options as $value => $label) {
+        $selected = ($value == $current) ? " selected" : "";
+        echo "<option value=\"" . e($value) . "\"" . $selected . ">" . e($label) . "</option>\n";
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -166,11 +176,15 @@ $nav_current = "manage.php";
       <input type="hidden" name="csrf_token" value="<?php echo e($token); ?>">
       <label for="sort1">Sort by</label>
       <select name="sort" id="sort1">
-        <option value="EOInumber">EOI number</option>
-        <option value="job_ref">Job reference</option>
-        <option value="first_name">First name</option>
-        <option value="last_name">Last name</option>
-        <option value="status">Status</option>
+        <?php
+        sort_options([
+            "EOInumber"  => "EOI number",
+            "job_ref"    => "Job reference",
+            "first_name" => "First name",
+            "last_name"  => "Last name",
+            "status"     => "Status"
+        ], $sort);
+        ?>
       </select>
       <input type="hidden" name="action" value="all">
       <input type="submit" value="List all">
@@ -198,9 +212,13 @@ $nav_current = "manage.php";
       <input type="text" name="last_name" id="last_name" maxlength="20">
       <label for="sort3">Sort by</label>
       <select name="sort" id="sort3">
-        <option value="EOInumber">EOI number</option>
-        <option value="job_ref">Job reference</option>
-        <option value="status">Status</option>
+        <?php
+        sort_options([
+            "EOInumber" => "EOI number",
+            "job_ref"   => "Job reference",
+            "status"    => "Status"
+        ], $sort);
+        ?>
       </select>
       <input type="hidden" name="action" value="name">
       <input type="submit" value="Search">
@@ -212,7 +230,7 @@ $nav_current = "manage.php";
       <legend>Change EOI status</legend>
       <input type="hidden" name="csrf_token" value="<?php echo e($token); ?>">
       <label for="eoi_number">EOI number</label>
-      <input type="text" name="eoi_number" id="eoi_number">
+      <input type="number" name="eoi_number" id="eoi_number" min="1">
       <label for="status">New status</label>
       <select name="status" id="status">
         <option value="New">New</option>
