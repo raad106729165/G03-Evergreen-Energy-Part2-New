@@ -1,5 +1,7 @@
 <?php
     /* Home page (by Redha Waseem and Marwah Noor). The shared header and footer come from include files. */
+    /* Page converted to php and "Good Morning" banner done by Redha Waseem, 
+    SQL database implementation for branch information table done by Marwah Nasir. */
     $current_page = 'index';   /* tells header.inc to highlight the Home link */
         date_default_timezone_set('Australia/Melbourne');  /* company is in Australia */
     $hour = (int) date('G');                            /* hour 0-23 */
@@ -20,7 +22,7 @@
     <meta name="keywords" content="sustainable energy, renewable energy, solar, wind, clean energy, careers,solar panels, wind turbines, energy storage, sustainability, green technology, eco-friendly solutions">
     <meta name="author" content="Group G03,Redha Waseem, Marwah Alhaj">
     <title>Home | Evergreen Energy</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/styles.css">
     <style>.join { border-left: 6px solid #7aa602; }</style>
 </head>
 <body class="home">
@@ -194,21 +196,8 @@
     </tr>
     </thead>
     <tbody>
-    <tr>
-      <th scope="row">Melbourne</th>
-      <td><a href="mailto:melbourne@evergreenenergy.com">melbourne@evergreenenergy.com</a></td>
-      <td><a href="tel:+61312345678">+61 3 1234 5678</a></td>
-    </tr>
-    <tr>
-      <th scope="row">Sydney</th>
-      <td><a href="mailto:sydney@evergreenenergy.com">sydney@evergreenenergy.com</a></td>
-      <td><a href="tel:+61223456789">+61 2 2345 6789</a></td>
-    </tr>
-    <tr>
-      <th scope="row">Brisbane</th>
-      <td><a href="mailto:brisbane@evergreenenergy.com">brisbane@evergreenenergy.com</a></td>
-      <td><a href="tel:+61734567890">+61 7 3456 7890</a></td>
-    </tr>
+    <!-- Rows come from the branches table in the database -->
+    <?php include 'branches_table.inc'; ?>
     </tbody>
   </table>
 </div>
@@ -225,3 +214,5 @@
 
 <?php include "footer.inc"; ?>
 
+</body>
+</html>
