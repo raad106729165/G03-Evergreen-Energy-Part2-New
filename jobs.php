@@ -57,6 +57,12 @@ function print_list($text, $tag)
             margin-bottom: 25px;
             border-left: 5px solid #287a3d;
         }
+        .job-card summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #287a3d;
+            margin: 10px 0;
+        }
     </style>
 </head>
 
@@ -171,18 +177,22 @@ if (!$conn) {
                     <h4>About the Role</h4>
                     <p><?php echo htmlspecialchars($job["about_role"]); ?></p>
                 </section>
-                <section>
-                    <h4>Key Responsibilities</h4>
-                    <?php print_list($job["responsibilities"], "ol"); ?>
-                </section>
-                <section>
-                    <h4>Essential Requirements</h4>
-                    <?php print_list($job["essential_req"], "ul"); ?>
-                </section>
-                <section>
-                    <h4>Preferable Requirements</h4>
-                    <?php print_list($job["preferable_req"], "ul"); ?>
-                </section>
+                <!-- Innovation: the lists are hidden until the visitor clicks, so the page is shorter -->
+                <details>
+                    <summary>Show responsibilities and requirements</summary>
+                    <section>
+                        <h4>Key Responsibilities</h4>
+                        <?php print_list($job["responsibilities"], "ol"); ?>
+                    </section>
+                    <section>
+                        <h4>Essential Requirements</h4>
+                        <?php print_list($job["essential_req"], "ul"); ?>
+                    </section>
+                    <section>
+                        <h4>Preferable Requirements</h4>
+                        <?php print_list($job["preferable_req"], "ul"); ?>
+                    </section>
+                </details>
                 <p class="apply-link">
                     <a class="button" href="apply.php?ref=<?php echo $ref; ?>">Apply for <?php echo $title; ?></a>
                 </p>
