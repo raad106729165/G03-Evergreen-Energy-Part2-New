@@ -10,12 +10,19 @@
  * - After 3 wrong passwords the account is locked for 5 minutes.
  * - The session ID is regenerated on login (prevents session fixation).
  * - The form carries a CSRF token.
+ * - Every failed login shows the same message, so usernames cannot be guessed.
+ *
+ * Innovation: account lockout after 3 wrong passwords, with security built in
+ * (hashed passwords, prepared statements, CSRF token, fresh session ID).
  * - Error messages do not reveal whether the username exists.
  */
 require_once "functions.inc";
 
 const MAX_ATTEMPTS = 3;
 const LOCK_MINUTES = 5;
+// One message for every failed login (wrong password, unknown username or locked account)
+// so an attacker cannot use the page to find out which usernames exist.
+const GENERIC_ERROR = "Incorrect username or password. After " . MAX_ATTEMPTS . " failed attempts the account is locked for " . LOCK_MINUTES . " minutes.";
 
 if (!empty($_SESSION["manager"])) {
     header("Location: manage.php");
@@ -46,8 +53,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         // Lock time is worked out inside MySQL so PHP and MySQL time zones cannot disagree.
         if ($account && $account["lock_seconds"] !== null && (int) $account["lock_seconds"] > 0) {
-            $minutes = (int) ceil((int) $account["lock_seconds"] / 60);
-            $error = "Too many failed attempts. This account is locked for " . $minutes . " more minute(s).";
+            // Same message as a wrong password, so the page never reveals whether a username exists.
+            $error = GENERIC_ERROR;
         } elseif ($account && password_verify($password, $account["password_hash"])) {
             // Success: reset the counter and start a fresh session.
             $stmt = mysqli_prepare($conn, "UPDATE users SET failed_attempts = 0, locked_until = NULL WHERE user_id = ?");
@@ -68,16 +75,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 if ($attempts >= MAX_ATTEMPTS) {
                     $stmt = mysqli_prepare($conn, "UPDATE users SET failed_attempts = 0, locked_until = DATE_ADD(NOW(), INTERVAL " . LOCK_MINUTES . " MINUTE) WHERE user_id = ?");
                     mysqli_stmt_bind_param($stmt, "i", $account["user_id"]);
-                    $error = "Too many failed attempts. This account is locked for " . LOCK_MINUTES . " minutes.";
+                    $error = GENERIC_ERROR;
                 } else {
                     $stmt = mysqli_prepare($conn, "UPDATE users SET failed_attempts = ? WHERE user_id = ?");
                     mysqli_stmt_bind_param($stmt, "ii", $attempts, $account["user_id"]);
-                    $error = "Incorrect username or password. " . (MAX_ATTEMPTS - $attempts) . " attempt(s) left before a " . LOCK_MINUTES . "-minute lock.";
+                    $error = GENERIC_ERROR;
                 }
                 mysqli_stmt_execute($stmt);
                 mysqli_stmt_close($stmt);
             } else {
-                $error = "Incorrect username or password.";
+                $error = GENERIC_ERROR;
             }
         }
         mysqli_close($conn);
@@ -99,8 +106,9 @@ $current_page = "";
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="<?php echo $body_class; ?>">
+    <a href="#main" class="skip-link">Skip to main content</a>
 <?php include "header.inc"; ?>
-    <main id="main">
+    <main id="main" tabindex="-1">
         <section class="login-box" aria-labelledby="login-heading">
             <h1 id="login-heading">HR Manager Login</h1>
 <?php if (isset($_GET["timeout"])) : ?>
