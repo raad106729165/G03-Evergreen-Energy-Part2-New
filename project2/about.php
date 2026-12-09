@@ -12,7 +12,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Meet Group G03, the team behind the Evergreen Energy careers website: members, roles, contributions and how we worked together.">
     <meta name="keywords" content="Evergreen Energy, about us, Group G03, team, sustainable energy, clean energy careers">
-    <meta name="author" content="Rayahen Raad, Group G03">
+    <meta name="author" content="Rayahen Raad (Part 1 page), Marwah Nasir (PHP conversion and contribution table database), Group G03">
     <title>About Us | Evergreen Energy</title>
     <!-- 1. EXTERNAL CSS: the one shared stylesheet for every page -->
     <link rel="stylesheet" href="css/styles.css">

@@ -5,7 +5,8 @@
 --          RE201 and DA301 originally written by Marwah in Part 1).
 -- Lists (responsibilities and requirements) are stored as items separated by |
 
-CREATE TABLE IF NOT EXISTS jobs (
+DROP TABLE IF EXISTS jobs;
+CREATE TABLE jobs (
     job_id           INT          NOT NULL AUTO_INCREMENT PRIMARY KEY,  -- automatic number, keeps the Part 1 order
     job_ref          CHAR(5)      NOT NULL UNIQUE,  -- reference number, e.g. WD101
     title            VARCHAR(100) NOT NULL,  -- job title

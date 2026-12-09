@@ -2,11 +2,10 @@
 /*
  * File: jobs.php
  * Author: Zainab Umar, Group G03
- * Purpose: Job Description page. Loads every job from the jobs table
- *          in the database and shows one job card for each job.
- * Part 1: jobs.html written by Zainab Umar; the Renewable Energy Project
- *         Engineer and Data Analyst job cards were added by Marwah.
+ * Purpose: Job Description page. Shows every job from the jobs table.
+ * Part 1: jobs.html by Zainab Umar; RE201 and DA301 job cards by Marwah.
  * Part 2: converted to PHP and connected to the database by Zainab Umar.
+ * Innovation: "Show more" keeps each job card short and Apply buttons pre-select the job on apply.php.
  */
 
 // Connect to the database using the shared settings file
@@ -41,7 +40,7 @@ function print_list($text, $tag)
     <meta charset="UTF-8">
     <meta name="description" content="Explore career opportunities at Evergreen Energy Sustainable Energy Solutions.">
     <meta name="keywords" content="Evergreen Energy, jobs, renewable energy, web developer, UX/UI designer">
-    <meta name="author" content="Zainab Umar, Group G03">
+    <meta name="author" content="Zainab Umar and Marwah, Group G03">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Jobs | Evergreen Energy</title>
@@ -56,6 +55,12 @@ function print_list($text, $tag)
             padding: 20px;
             margin-bottom: 25px;
             border-left: 5px solid #287a3d;
+        }
+        .job-card summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #287a3d;
+            margin: 10px 0;
         }
     </style>
 </head>
@@ -171,18 +176,22 @@ if (!$conn) {
                     <h4>About the Role</h4>
                     <p><?php echo htmlspecialchars($job["about_role"]); ?></p>
                 </section>
-                <section>
-                    <h4>Key Responsibilities</h4>
-                    <?php print_list($job["responsibilities"], "ol"); ?>
-                </section>
-                <section>
-                    <h4>Essential Requirements</h4>
-                    <?php print_list($job["essential_req"], "ul"); ?>
-                </section>
-                <section>
-                    <h4>Preferable Requirements</h4>
-                    <?php print_list($job["preferable_req"], "ul"); ?>
-                </section>
+                <!-- Innovation: the lists are hidden until the visitor clicks, so the page is shorter -->
+                <details>
+                    <summary>Show responsibilities and requirements</summary>
+                    <section>
+                        <h4>Key Responsibilities</h4>
+                        <?php print_list($job["responsibilities"], "ol"); ?>
+                    </section>
+                    <section>
+                        <h4>Essential Requirements</h4>
+                        <?php print_list($job["essential_req"], "ul"); ?>
+                    </section>
+                    <section>
+                        <h4>Preferable Requirements</h4>
+                        <?php print_list($job["preferable_req"], "ul"); ?>
+                    </section>
+                </details>
                 <p class="apply-link">
                     <a class="button" href="apply.php?ref=<?php echo $ref; ?>">Apply for <?php echo $title; ?></a>
                 </p>
