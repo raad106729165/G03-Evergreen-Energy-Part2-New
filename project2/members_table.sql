@@ -18,12 +18,12 @@ CREATE TABLE members (
 
 -- The five members from the About Us page
 INSERT INTO members (full_name, student_id, team_role, contribution, main_file) VALUES
-('Rayahen Raad',     '106729165', 'Team leader', 'About Us page, shared stylesheet, customer and staff login, logout and the users database',
-                                                 'about.php, customer_login.php, staff_login.php, logout.php, users_table.sql'),
+('Rayahen Raad',     '106729165', 'Team leader', 'About Us page (Part 1), HR manager login, logout and the users database',
+                                                 'login.php, logout.php, users.sql'),
 ('Redha Waseem',     '106389158', 'Team member', 'Home page and the HR manager page',
                                                  'index.php, manage.php'),
-('Marwa Noor Nasir', '106245690', 'Team member', 'Shared header and footer, assisted with redha',
-                                                 'header.inc, footer.inc'),
+('Marwa Noor Nasir', '106245690', 'Team member', 'Shared header and footer, About Us page in PHP with the members table, branches table, assisted Redha',
+                                                 'header.inc, footer.inc, about.php'),
 ('Hiba Imran Ahmad', '106246499', 'Team member', 'Job application page, application processing and the EOI database',
                                                  'apply.php, process_eoi.php, eoi_table.sql'),
 ('Zainab Umar',      '106194213', 'Team member', 'Job descriptions page, job application page and the jobs database',

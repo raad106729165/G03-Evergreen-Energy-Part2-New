@@ -1,5 +1,5 @@
 <?php
-// branches_table.inc - prints the branch rows from the branches table.
+// branch_info.inc - prints the branch rows from the branches table.
 // By Marwah, Group G03. Used inside the <tbody> on index.php.
 require_once 'functions.inc';
 
