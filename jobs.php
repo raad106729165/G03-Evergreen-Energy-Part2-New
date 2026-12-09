@@ -2,11 +2,10 @@
 /*
  * File: jobs.php
  * Author: Zainab Umar, Group G03
- * Purpose: Job Description page. Loads every job from the jobs table
- *          in the database and shows one job card for each job.
- * Part 1: jobs.html written by Zainab Umar; the Renewable Energy Project
- *         Engineer and Data Analyst job cards were added by Marwah.
+ *  * Purpose: Job Description page. Shows every job from the jobs table.
+ * Part 1: jobs.html by Zainab Umar; RE201 and DA301 job cards by Marwah.
  * Part 2: converted to PHP and connected to the database by Zainab Umar.
+ * Innovation: "Show more" keeps each job card short and Apply buttons pre-select the job on apply.php.
  */
 
 // Connect to the database using the shared settings file
@@ -41,7 +40,7 @@ function print_list($text, $tag)
     <meta charset="UTF-8">
     <meta name="description" content="Explore career opportunities at Evergreen Energy Sustainable Energy Solutions.">
     <meta name="keywords" content="Evergreen Energy, jobs, renewable energy, web developer, UX/UI designer">
-    <meta name="author" content="Zainab Umar, Group G03">
+    <meta name="author" content="Zainab Umar and Marwah, Group G03">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Jobs | Evergreen Energy</title>
