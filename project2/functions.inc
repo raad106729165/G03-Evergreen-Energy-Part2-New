@@ -30,35 +30,6 @@ function db_connect()
     return $conn;
 }
 
-// Creates the eoi table if it does not exist yet (required by the brief).
-function ensure_eoi_table($conn)
-{
-    $sql = "CREATE TABLE IF NOT EXISTS eoi (
-        EOInumber      INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-        job_ref        CHAR(5)      NOT NULL,
-        first_name     VARCHAR(20)  NOT NULL,
-        last_name      VARCHAR(20)  NOT NULL,
-        dob            DATE         NOT NULL,
-        gender         ENUM('female','male','undisclosed') NOT NULL,
-        street         VARCHAR(40)  NOT NULL,
-        suburb         VARCHAR(40)  NOT NULL,
-        state          ENUM('VIC','NSW','QLD','NT','WA','SA','TAS','ACT') NOT NULL,
-        postcode       CHAR(4)      NOT NULL,
-        email          VARCHAR(100) NOT NULL,
-        phone          VARCHAR(12)  NOT NULL,
-        skill_html5         TINYINT(1) NOT NULL DEFAULT 0,
-        skill_css3          TINYINT(1) NOT NULL DEFAULT 0,
-        skill_accessibility TINYINT(1) NOT NULL DEFAULT 0,
-        skill_git           TINYINT(1) NOT NULL DEFAULT 0,
-        skill_teamwork      TINYINT(1) NOT NULL DEFAULT 0,
-        other_skills   TEXT NULL,
-        status         ENUM('New','Current','Final') NOT NULL DEFAULT 'New',
-        submitted_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        INDEX idx_job_ref (job_ref),
-        INDEX idx_name (last_name, first_name)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4";
-    return mysqli_query($conn, $sql);
-}
 
 /* ---------- Input and output ---------- */
 
