@@ -4,9 +4,7 @@
 -- Passwords are stored as bcrypt hashes made with PHP password_hash(),
 -- never as plain text. login.php checks them with password_verify().
 --
--- Test accounts (for markers / group testing only):
---   username: admin     password: Admin@2026
---   username: manager   password: Manager@2026
+-- Test account details are in README.md, not in this file.
 
 DROP TABLE IF EXISTS users;
 
