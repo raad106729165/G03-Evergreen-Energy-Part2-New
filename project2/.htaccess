@@ -1,0 +1,9 @@
+# .htaccess - blocks browsers from opening include and SQL files.
+# Author: Rayahen Raad, Group G03, COS10026 Part 2.
+# PHP can still include these files; only direct web requests are refused (403).
+<FilesMatch "\.(inc|sql)$">
+    Require all denied
+</FilesMatch>
+
+# Do not list folder contents when there is no index file.
+Options -Indexes

@@ -455,7 +455,7 @@ body.home .hero-content {
     border-radius: 10px;
     /* Dark green tint keeps the hero text at 5:1 contrast or more over the photo */
     background: linear-gradient(rgba(10, 40, 20, 0.75), rgba(10, 40, 20, 0.65)),
-        url("images/hero_content.jpg") center 70% / cover no-repeat;
+        url("../images/hero_content.jpg") center 70% / cover no-repeat;
 }
 
 body.home .apply {
@@ -1587,4 +1587,97 @@ body.about main a:visited {
     body.home .apply {
         border: 1px solid CanvasText;
     }
+}
+/* ---------------------------------------------------------------------
+   Login page (login.php, by Rayahen Raad)
+   Centres the login card on the page. Scoped with <body class="admin">
+   so no other page is affected.
+   --------------------------------------------------------------------- */
+
+body.admin main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    padding: 48px 16px;
+    background-color: #f4f8ef;
+}
+
+body.admin .login-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 36px 32px;
+    background-color: #ffffff;
+    border-top: 6px solid #7aa602;
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+}
+
+body.admin .login-box h1 {
+    margin: 0 0 24px;
+    text-align: center;
+    color: #1e5631;
+    font-size: 1.6rem;
+}
+
+body.admin .login-box .field {
+    margin-bottom: 18px;
+}
+
+body.admin .login-box label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #1e5631;
+}
+
+body.admin .login-box input[type="text"],
+body.admin .login-box input[type="password"] {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #b8c7ad;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+body.admin .login-box input:focus {
+    outline: 3px solid #7aa602;
+    outline-offset: 1px;
+    border-color: #287a3d;
+}
+
+body.admin .login-box .button {
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px;
+    border: 2px solid #287a3d;
+    border-radius: 6px;
+    background-color: #287a3d;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+body.admin .login-box .button:hover,
+body.admin .login-box .button:focus {
+    background-color: #1e5631;
+    border-color: #1e5631;
+}
+
+/* Messages above the form: logged out, timed out, wrong password */
+body.admin .login-box .notice {
+    margin: 0 0 18px;
+    padding: 10px 12px;
+    border-left: 4px solid #287a3d;
+    border-radius: 4px;
+    background-color: #eef5e4;
+    color: #1e5631;
+}
+
+body.admin .login-box .notice.error {
+    border-left-color: #b3261e;
+    background-color: #fdecea;
+    color: #8c1d18;
 }
