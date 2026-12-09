@@ -200,7 +200,7 @@
     </thead>
     <tbody>
     <!-- Rows come from the branches table in the database -->
-    <?php include 'branches_table.inc'; ?>
+    <?php include 'branch_info.inc'; ?>
     </tbody>
   </table>
 </div>
