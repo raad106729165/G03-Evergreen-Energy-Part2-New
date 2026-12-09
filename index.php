@@ -20,7 +20,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Sustainable Energy Solutions Company: clean energy projects and careers.">
     <meta name="keywords" content="sustainable energy, renewable energy, solar, wind, clean energy, careers,solar panels, wind turbines, energy storage, sustainability, green technology, eco-friendly solutions">
+<<<<<<< HEAD
     <meta name="author" content="Group G03,Redha Waseem - Page converted to php and "Good Morning" banner, Marwah Nasir - The shared header and footer come from include files,SQL database implementation for branch information table ">
+=======
+    <meta name="author" content="Group G03,Redha Waseem, Marwah Alhaj">
+>>>>>>> d063d11f0632a37b15bf1184cf659809b4ce1d8a
     <title>Home | Evergreen Energy</title>
     <link rel="stylesheet" href="css/styles.css">
     <style>.join { border-left: 6px solid #7aa602; }</style>
