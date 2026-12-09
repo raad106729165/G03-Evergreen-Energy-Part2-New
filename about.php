@@ -2,7 +2,8 @@
 <!DOCTYPE html> 
 <!--
     about.php - About Us page for the Evergreen Energy website
-    Author:  Rayahen Raad (Team leader), Group G03 (converted to PHP by Marwah)
+    Author:  Rayahen Raad (Team leader), G
+    roup G03 (converted to PHP and SQL Databse of Contribution Table by Marwah Nasir )
     Unit:    COS10026 Web Technology Project
     Purpose: Introduces the group, its members, their roles and contributions
 -->
@@ -12,7 +13,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Meet Group G03, the team behind the Evergreen Energy careers website: members, roles, contributions and how we worked together.">
     <meta name="keywords" content="Evergreen Energy, about us, Group G03, team, sustainable energy, clean energy careers">
-    <meta name="author" content="Rayahen Raad, Group G03">
+    <meta name="author" content="Rayahen Raad, Group G03 (File made in Part 01, Marwah Nasir (Converted to php and Made SQL Databse Table for Contribution Table">
     <title>About Us | Evergreen Energy</title>
     <!-- 1. EXTERNAL CSS: the one shared stylesheet for every page -->
     <link rel="stylesheet" href="styles.css">
@@ -314,3 +315,4 @@ if (!$conn) {
     <?php include 'footer.inc'; ?>
 </body>
 </html>
+
