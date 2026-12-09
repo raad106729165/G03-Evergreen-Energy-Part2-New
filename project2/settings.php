@@ -1,5 +1,5 @@
 <?php
-// settings.php - By Marwah. Database connection settings.
+// settings.php - By Marwah Nasir. Database connection settings.
 $host   = "localhost";
 $user   = "root";
 $pwd    = "";

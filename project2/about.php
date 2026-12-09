@@ -2,7 +2,7 @@
 <!DOCTYPE html> 
 <!--
     about.php - About Us page for the Evergreen Energy website
-    Author:  Rayahen Raad (Team leader), Group G03 (converted to PHP by Marwah)
+    Author:  Rayahen Raad (Team leader), Group G03 (converted to PHP and SQL Database of Contribution Table by Marwah Nasir)
     Unit:    COS10026 Web Technology Project
     Purpose: Introduces the group, its members, their roles and contributions
 -->
@@ -314,3 +314,4 @@ if (!$conn) {
     <?php include 'footer.inc'; ?>
 </body>
 </html>
+
