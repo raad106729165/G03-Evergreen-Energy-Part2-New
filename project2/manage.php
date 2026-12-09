@@ -1,5 +1,8 @@
 <?php
 // manage.php - page for the HR manager to view and manage EOIs
+// Innovation: colour-coded status badges, sort dropdowns that remember the
+// last choice, a confirm tick box before deleting, CSRF tokens on every form,
+// and partial (LIKE) name search with prepared statements throughout.
 
 // functions.inc (made by our group) starts the session and has
 // db_connect(), sanitise_input(), e(), require_login(), csrf_token() and csrf_valid()
@@ -18,7 +21,10 @@ $message = "";          // message to show the manager (plain text, escaped when
 $message_type = "error"; // "error" (red box) or "success" (green box)
 $result = null;         // the rows to show in the table
 
-// sort field - only allow these columns
+// sort field - only allow these columns.
+// Column names can't be sent as ? in a prepared statement, so instead
+// $sort can only ever be one of these fixed words (never what the user typed).
+// That keeps the ORDER BY part safe from SQL injection.
 $sort = "EOInumber";
 if (isset($_POST["sort"])) {
     if ($_POST["sort"] == "job_ref" || $_POST["sort"] == "first_name" ||
@@ -53,7 +59,7 @@ else if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
         // list all EOIs for one job reference
         //"S" string as data not SQL, SQL injection not possible
         else if ($action == "list_by_ref") {
-            $stmt = $conn->prepare("SELECT * FROM eoi WHERE job_ref = ? ORDER BY EOInumber");
+            $stmt = $conn->prepare("SELECT * FROM eoi WHERE job_ref = ? ORDER BY $sort");
             $stmt->bind_param("s", $ref);
             $stmt->execute();
             $result = $stmt->get_result();
@@ -89,17 +95,31 @@ else if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
     if ($action == "name") {
         $first_name = sanitise_input($_POST["first_name"] ?? "");
         $last_name = sanitise_input($_POST["last_name"] ?? "");
-        $first_name = mysqli_real_escape_string($conn, $first_name);
-        $last_name = mysqli_real_escape_string($conn, $last_name);
+        // partial match with LIKE, so "Tes" also finds "Tesla".
+        // % and _ are wildcards in LIKE, so escape them (and \) first;
+        // otherwise typing "%" would match every applicant.
+        $first_like = "%" . addcslashes($first_name, "\\%_") . "%";
+        $last_like = "%" . addcslashes($last_name, "\\%_") . "%";
 
+        // prepared statements: the names are sent separately as data ("s" = string),
+        // so whatever the user types can never be run as SQL
+        $stmt = null;
         if ($first_name != "" && $last_name != "") {
-            $result = mysqli_query($conn, "SELECT * FROM eoi WHERE first_name = '$first_name' AND last_name = '$last_name' ORDER BY $sort");
+            $stmt = $conn->prepare("SELECT * FROM eoi WHERE first_name LIKE ? AND last_name LIKE ? ORDER BY $sort");
+            $stmt->bind_param("ss", $first_like, $last_like);
         } else if ($first_name != "") {
-            $result = mysqli_query($conn, "SELECT * FROM eoi WHERE first_name = '$first_name' ORDER BY $sort");
+            $stmt = $conn->prepare("SELECT * FROM eoi WHERE first_name LIKE ? ORDER BY $sort");
+            $stmt->bind_param("s", $first_like);
         } else if ($last_name != "") {
-            $result = mysqli_query($conn, "SELECT * FROM eoi WHERE last_name = '$last_name' ORDER BY $sort");
+            $stmt = $conn->prepare("SELECT * FROM eoi WHERE last_name LIKE ? ORDER BY $sort");
+            $stmt->bind_param("s", $last_like);
         } else {
             $message = "Please enter a first name or last name";
+        }
+
+        if ($stmt) {
+            $stmt->execute();
+            $result = $stmt->get_result();
         }
     }
 
@@ -114,9 +134,12 @@ else if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
         } else if ($status != "New" && $status != "Current" && $status != "Final") {
             $message = "Please choose a valid status";
         } else {
-            $update_query = "UPDATE eoi SET status = '$status' WHERE EOInumber = $eoi_number";
-            mysqli_query($conn, $update_query);
-            if (mysqli_affected_rows($conn) > 0) {
+            // prepared statement: "s" = status is a string, "i" = EOI number is an integer
+            $eoi_id = (int) $eoi_number;
+            $stmt = $conn->prepare("UPDATE eoi SET status = ? WHERE EOInumber = ?");
+            $stmt->bind_param("si", $status, $eoi_id);
+            $stmt->execute();
+            if ($stmt->affected_rows > 0) {
                 $message = "Status of EOI $eoi_number changed to $status";
                 $message_type = "success";
             } else {
@@ -197,6 +220,17 @@ function sort_options($options, $current) {
       <input type="hidden" name="csrf_token" value="<?php echo e($token); ?>">
       <label for="list_ref">Job reference</label>
       <input type="text" name="job_ref" id="list_ref" maxlength="5">
+      <label for="sort2">Sort by</label>
+      <select name="sort" id="sort2">
+        <?php
+        sort_options([
+            "EOInumber"  => "EOI number",
+            "first_name" => "First name",
+            "last_name"  => "Last name",
+            "status"     => "Status"
+        ], $sort);
+        ?>
+      </select>
       <input type="hidden" name="action" value="list_by_ref">
       <input type="submit" value="List EOIs">
     </fieldset>

@@ -2,8 +2,11 @@
     /* Home page (by Redha Waseem and Marwah Noor). The shared header and footer come from include files. */
     /* Page converted to php and "Good Morning" banner done by Redha Waseem, 
     SQL database implementation for branch information table done by Marwah Nasir. */
+    /* Innovation: a greeting banner that changes with the time of day in Melbourne
+    (Good morning / afternoon / evening) and shows today's date, and a branch
+    details table that is filled from the branches table in the database. */
     $current_page = 'index';   /* tells header.inc to highlight the Home link */
-        date_default_timezone_set('Australia/Melbourne');  /* company is in Australia */
+    date_default_timezone_set('Australia/Melbourne');  /* company is in Australia */
     $hour = (int) date('G');                            /* hour 0-23 */
     if ($hour < 12) {
         $greeting = 'Good morning';
@@ -20,7 +23,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Sustainable Energy Solutions Company: clean energy projects and careers.">
     <meta name="keywords" content="sustainable energy, renewable energy, solar, wind, clean energy, careers,solar panels, wind turbines, energy storage, sustainability, green technology, eco-friendly solutions">
-    <meta name="author" content="Group G03: Redha Waseem (PHP conversion and greeting banner), Marwah Nasir (shared header and footer, branch information database table)">
+    <meta name="author" content="Group G03, Redha Waseem, Marwah Nasir">
     <title>Home | Evergreen Energy</title>
     <link rel="stylesheet" href="css/styles.css">
     <style>.join { border-left: 6px solid #7aa602; }</style>
@@ -216,4 +219,3 @@
 
 </body>
 </html>
-
