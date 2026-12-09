@@ -8,11 +8,13 @@ Part 2 converts the Part 1 HTML and CSS careers website for **Evergreen Energy**
 
 | Member | Student ID | Part 2 work | Main files |
 |---|---|---|---|
-| Rayahen Raad (team leader) | 106729165 | About Us page, shared stylesheet, HR manager login and logout, users database, merging and testing | `about.php`, `login.php`, `logout.php`, `functions.inc`, `users.sql`, `css/styles.css` |
+| Rayahen Raad (team leader) | 106729165 | HR manager login and logout, users database, merging and testing | `login.php`, `logout.php`, `functions.inc`, `users.sql` |
 | Redha Waseem | 106389158 | Home page with greeting banner, HR manager page | `index.php`, `manage.php`, `css/manage-styles.css` |
-| Marwa Noor Nasir | 106245690 | Shared header and footer, database settings, members and branches tables | `header.inc`, `footer.inc`, `settings.php`, `members_table.sql`, `branch_info.sql` |
+| Marwa Noor Nasir | 106245690 | About Us page in PHP, shared header and footer, database settings, members and branches tables | `about.php`, `header.inc`, `footer.inc`, `settings.php`, `members_table.sql`, `branch_info.sql` |
 | Hiba Imran Ahmad | 106246499 | Job application processing and the EOI database | `process_eoi.php`, `eoi_table.sql` |
 | Zainab Umar | 106194213 | Job descriptions page, apply page and the jobs database | `jobs.php`, `apply.php`, `jobs_table.sql` |
+
+The shared stylesheet `css/styles.css` was built by everyone, with each member styling their own page.
 
 Project board: [Jira G03 backlog](https://dragqon.atlassian.net/jira/software/projects/G03/boards/4/backlog)
 

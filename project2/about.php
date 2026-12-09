@@ -126,7 +126,7 @@ if (!$conn) {
             <h3>What Each of Us Built, in Our Own Words</h3>
             <dl class="contributions">
                 <dt>Rayahen Raad <span class="member-role">(team leader)</span></dt>
-                <dd>Built the About Us page and the shared stylesheet, owned the GitHub repository, and reviewed and merged each member's pull request into the main branch. In Part 2, built the customer and staff login pages, the logout page and the users database.</dd>
+                <dd>Built the About Us page, owned the GitHub repository, and reviewed and merged each member's pull request into the main branch. In Part 2, built the HR manager login and logout pages and the users database.</dd>
                 <dd class="member-quote">
                     <p class="quote-original" lang="ar" dir="rtl">
                         الي يزرع شجر وهو يدري ماراح يگعد بظلها، هذا على الأقل بدأ يفهم معنى الحياة.
@@ -145,7 +145,7 @@ if (!$conn) {
                 </dd>
 
                 <dt>Marwa</dt>
-                <dd>Designed the shared header, navigation bar and footer used on every page, and added the Renewable Energy Project Engineer and Data Analyst job listings and the Home page sustainability section. In Part 2, converted the shared header, navigation bar and footer to PHP include files.</dd>
+                <dd>Designed the shared header, navigation bar and footer used on every page, and added the Renewable Energy Project Engineer and Data Analyst job listings and the Home page sustainability section. In Part 2, converted the shared header, navigation bar and footer to PHP include files, and converted the About Us page to PHP with the members database table.</dd>
                 <dd class="member-quote">
                     <p class="quote-original" lang="ur" dir="rtl">
                         وقت تو وقت پر بدلتا ہے لیکن انسان کسی بھی وقت بدل سکتا ہے۔
@@ -268,7 +268,7 @@ if (!$conn) {
             <ol class="workflow">
                 <li><strong>Plan:</strong> we agreed on the company, brand colours, logo and page list, and gave each member one page to own.</li>
                 <li><strong>Build:</strong> each member worked on their own branch in our shared GitHub repository, so nobody overwrote anyone else's work.</li>
-                <li><strong>Share:</strong> Marwa's header and footer and one shared stylesheet keep every page looking like one website.</li>
+                <li><strong>Share:</strong> Marwa's header and footer and one stylesheet that everyone built together keep every page looking like one website.</li>
                 <li><strong>Merge:</strong> finished pages were merged into the main branch, then checked together for consistency and validation.</li>
             </ol>
         </section>
