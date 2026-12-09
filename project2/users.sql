@@ -1,5 +1,5 @@
 -- users.sql - HR manager accounts for login.php / manage.php
--- Group G03, COS10026 Web Technology Project, Part 2.
+-- Author: Rayahen Raad, Group G03, COS10026 Web Technology Project, Part 2.
 --
 -- Passwords are stored as bcrypt hashes made with PHP password_hash(),
 -- never as plain text. login.php checks them with password_verify().

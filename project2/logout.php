@@ -1,6 +1,7 @@
 <?php
 /*
- * logout.php - ends the manager's session. Group G03, COS10026 Part 2.
+ * logout.php - ends the manager's session.
+ * Author: Rayahen Raad, Group G03, COS10026 Part 2.
  */
 require_once "functions.inc";
 

@@ -1,7 +1,7 @@
 <?php
 /*
  * functions.inc - shared PHP helpers used by every page.
- * Group G03, COS10026 Web Technology Project, Part 2.
+ * Author: Rayahen Raad, Group G03, COS10026 Web Technology Project, Part 2.
  * Direct browser access to .inc files is blocked by .htaccess.
  */
 

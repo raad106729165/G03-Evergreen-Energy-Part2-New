@@ -1,7 +1,7 @@
 <?php
 /*
  * login.php - HR manager login. Protects manage.php.
- * Group G03, COS10026 Part 2.
+ * Author: Rayahen Raad, Group G03, COS10026 Part 2.
  *
  * Security:
  * - Passwords are stored as password_hash() hashes in the users table,
@@ -94,6 +94,7 @@ $current_page = "";
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Rayahen Raad, Group G03">
     <title><?php echo $page_title; ?> | Evergreen Energy</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
