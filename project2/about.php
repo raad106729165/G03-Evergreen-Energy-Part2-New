@@ -2,7 +2,7 @@
 <!DOCTYPE html> 
 <!--
     about.php - About Us page for the Evergreen Energy website
-    Author:  Rayahen Raad (Team leader), Group G03 (converted to PHP and SQL Database of Contribution Table by Marwah Nasir)
+    Author:  Rayahen Raad (Team leader), Group G03 (converted to PHP by Marwah)
     Unit:    COS10026 Web Technology Project
     Purpose: Introduces the group, its members, their roles and contributions
 -->
@@ -12,18 +12,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Meet Group G03, the team behind the Evergreen Energy careers website: members, roles, contributions and how we worked together.">
     <meta name="keywords" content="Evergreen Energy, about us, Group G03, team, sustainable energy, clean energy careers">
-    <meta name="author" content="Rayahen Raad (Part 1 page), Marwah Nasir (PHP conversion and contribution table database), Group G03">
+    <meta name="author" content="Rayahen Raad, Group G03">
     <title>About Us | Evergreen Energy</title>
     <!-- 1. EXTERNAL CSS: the one shared stylesheet for every page -->
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="styles.css">
     <!-- 2. INTERNAL (embedded) CSS: a <style> block used only on the About Us page -->
     <style>
         .slogan {
             margin-top: -8px;
             font-size: 1.1em;
             font-style: italic;
-            color: #2e7d46;
+            color: #2e7d46; 
         }
+        .web-clock { text-align: center; margin: 1.5em 0; }
+.clock-row { display: flex; gap: 1.5em; justify-content: center; flex-wrap: wrap; }
+.clock-card {
+    background: #eef5e4;
+    border: 2px solid #7aa602;
+    border-radius: 12px;
+    padding: 1em 2em;
+    min-width: 180px;
+    color: #155b36;
+}
+.clock-card p { margin: 0.25em 0; }
+.clock-place { font-weight: bold; }
+.clock-time { font-size: 2em; font-weight: bold; }
+.clock-note { font-size: 0.9em; font-style: italic; }
+.clock-status.open { color: #2e7d46; font-weight: bold; }
+.clock-status.closed { color: #8a6d3b; }
     </style>
 </head>
 <body class="about">
@@ -35,6 +51,7 @@
     <main id="main">
         <h1>About Us</h1>
         <p class="slogan">Your Career. Our Future. One Clean Energy Future</p>
+        <?php include 'web_clock.inc'; ?>
 
         <!-- ===== Group introduction ===== -->
         <section class="group-intro" aria-labelledby="group-heading">
@@ -126,7 +143,7 @@ if (!$conn) {
             <h3>What Each of Us Built, in Our Own Words</h3>
             <dl class="contributions">
                 <dt>Rayahen Raad <span class="member-role">(team leader)</span></dt>
-                <dd>Built the About Us page, owned the GitHub repository, and reviewed and merged each member's pull request into the main branch. In Part 2, built the HR manager login and logout pages and the users database.</dd>
+                <dd>Built the About Us page and the shared stylesheet, owned the GitHub repository, and reviewed and merged each member's pull request into the main branch. In Part 2, built the customer and staff login pages, the logout page and the users database.</dd>
                 <dd class="member-quote">
                     <p class="quote-original" lang="ar" dir="rtl">
                         الي يزرع شجر وهو يدري ماراح يگعد بظلها، هذا على الأقل بدأ يفهم معنى الحياة.
@@ -145,7 +162,7 @@ if (!$conn) {
                 </dd>
 
                 <dt>Marwa</dt>
-                <dd>Designed the shared header, navigation bar and footer used on every page, and added the Renewable Energy Project Engineer and Data Analyst job listings and the Home page sustainability section. In Part 2, converted the shared header, navigation bar and footer to PHP include files, and converted the About Us page to PHP with the members database table.</dd>
+                <dd>Designed the shared header, navigation bar and footer used on every page, and added the Renewable Energy Project Engineer and Data Analyst job listings and the Home page sustainability section. In Part 2, converted the shared header, navigation bar and footer to PHP include files.</dd>
                 <dd class="member-quote">
                     <p class="quote-original" lang="ur" dir="rtl">
                         وقت تو وقت پر بدلتا ہے لیکن انسان کسی بھی وقت بدل سکتا ہے۔
@@ -268,7 +285,7 @@ if (!$conn) {
             <ol class="workflow">
                 <li><strong>Plan:</strong> we agreed on the company, brand colours, logo and page list, and gave each member one page to own.</li>
                 <li><strong>Build:</strong> each member worked on their own branch in our shared GitHub repository, so nobody overwrote anyone else's work.</li>
-                <li><strong>Share:</strong> Marwa's header and footer and one stylesheet that everyone built together keep every page looking like one website.</li>
+                <li><strong>Share:</strong> Marwa's header and footer and one shared stylesheet keep every page looking like one website.</li>
                 <li><strong>Merge:</strong> finished pages were merged into the main branch, then checked together for consistency and validation.</li>
             </ol>
         </section>
@@ -314,4 +331,5 @@ if (!$conn) {
     <?php include 'footer.inc'; ?>
 </body>
 </html>
+
 
