@@ -1,9 +1,6 @@
 <?php
 // process_eoi.php - validates the apply form and saves it in the eoi table.
 // Author: Hiba Imran, Group G03
-// Part 1 feedback addressed: date of birth validated as dd/mm/yyyy with a regular expression.
-// Innovation: errors are listed and the applicant's answers are sent back to the
-// form, so nothing has to be typed again; the confirmation shows the EOI number.
 
 // Block direct URL access: only accept a form submission
 if (!isset($_POST["jobref"])) {
@@ -46,16 +43,11 @@ if (!preg_match("/^[A-Za-z0-9]{5}$/", $jobref))      $errors[] = "Select a job r
 if (!preg_match("/^[A-Za-z]{1,20}$/", $firstname))   $errors[] = "First name: letters only, max 20.";
 if (!preg_match("/^[A-Za-z]{1,20}$/", $lastname))    $errors[] = "Last name: letters only, max 20.";
 
-// Date of birth must be dd/mm/yyyy (regular expression, Part 1 feedback),
-// a real calendar date, and give an age between 15 and 80.
-$dob_db = "";
-if (preg_match("/^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/(\d{4})$/", $dob, $d)
-        && checkdate((int) $d[2], (int) $d[1], (int) $d[3])) {
-    $age = date("Y") - $d[3] - (date("md") < $d[2] . $d[1] ? 1 : 0);
+if (preg_match("/^(\d{4})-(\d{2})-(\d{2})$/", $dob, $d) && checkdate($d[2], $d[3], $d[1])) {
+    $age = date("Y") - $d[1] - (date("md") < $d[2] . $d[3] ? 1 : 0);
     if ($age < 15 || $age > 80) $errors[] = "You must be between 15 and 80 years old.";
-    $dob_db = $d[3] . "-" . $d[2] . "-" . $d[1];   // MySQL DATE format yyyy-mm-dd
 } else {
-    $errors[] = "Date of birth: use the format dd/mm/yyyy, for example 25/04/1998.";
+    $errors[] = "Enter a valid date of birth.";
 }
 
 if (!in_array($gender, ["female", "male", "undisclosed"])) $errors[] = "Select a gender.";
@@ -116,7 +108,7 @@ if (empty($errors)) {
             street, suburb, state, postcode, email, phone, skill_html5, skill_css3,
             skill_accessibility, skill_git, skill_teamwork, other_skills)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-        mysqli_stmt_bind_param($stmt, "sssssssssssiiiiis", $jobref, $firstname, $lastname, $dob_db,
+        mysqli_stmt_bind_param($stmt, "sssssssssssiiiiis", $jobref, $firstname, $lastname, $dob,
             $gender, $street, $suburb, $state, $postcode, $email, $phone,
             $html5, $css3, $acc, $git, $team, $otherskills);
 
