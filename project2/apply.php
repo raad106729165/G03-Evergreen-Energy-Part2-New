@@ -4,12 +4,18 @@
  * Author: Zainab Umar, Group G03
  * Purpose: Job application (Expression of Interest) form. Posts to
  *          process_eoi.php. All browser validation is switched off
- *          (novalidate, no required/pattern attributes): every check
- *          happens on the server in process_eoi.php. If the server finds
+ *          (novalidate): every check happens on the server in
+ *          process_eoi.php. The date of birth field keeps its dd/mm/yyyy
+ *          regular expression in a pattern attribute to show the format. If the server finds
  *          errors, the form is shown again with the applicant's answers
  *          and a list of what to fix.
  * Part 1: apply.html written by Hiba Imran.
  * Part 2: converted to PHP by Zainab Umar.
+ * Part 1 feedback addressed: date of birth is entered as dd/mm/yyyy and
+ *          validated with a regular expression.
+ * Innovation: if an application has mistakes, the form comes back with every
+ *          answer kept and a list of what to fix; Apply buttons on jobs.php
+ *          open this form with the job already selected.
  */
 require_once "functions.inc";
 $current_page = "apply";   // tells header.inc to highlight "Apply" in the menu
@@ -145,8 +151,12 @@ $old_skills = $old["skills"] ?? [];
                                 <input type="text" id="lastname" name="lastname" value="<?php echo old_value($old, "lastname"); ?>">
                             </div>
                             <div class="field">
-                                <label for="dob">Date of birth (you must be 15 to 80 years old)</label>
-                                <input type="date" id="dob" name="dob" value="<?php echo old_value($old, "dob"); ?>">
+                                <label for="dob">Date of birth, dd/mm/yyyy (you must be 15 to 80 years old)</label>
+                                <!-- Regular expression for dd/mm/yyyy (Part 1 feedback). The same regex is checked on the server in process_eoi.php. -->
+                                <input type="text" id="dob" name="dob" placeholder="dd/mm/yyyy" maxlength="10"
+                                       pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}"
+                                       title="Date of birth as dd/mm/yyyy, for example 25/04/1998"
+                                       value="<?php echo old_value($old, "dob"); ?>">
                             </div>
                             <fieldset class="radio-group">
                                 <legend>Gender</legend>
