@@ -12,8 +12,11 @@ $footer_pages = [
 
 // Quick links: URL => link text
 $footer_links = [
-    'https://github.com/raad106729165/G03-Evergreen-Energy-Part2-New.git' => 'GitHub repository',
+    'https://github.com/raad106729165/G03-Sustainable-Energy-Solutions-Company' => 'GitHub repository (Part 1)',
+    // Part 2 GitHub repository link added by Rayahen Raad.
+    'https://github.com/raad106729165/G03-Evergreen-Energy-Part2-New' => 'GitHub repository (Part 2)',
     'https://dragqon.atlassian.net/jira/software/projects/G03/boards/4/backlog' => 'Jira board',
+    'https://raad106729165.github.io/G03-Sustainable-Energy-Solutions-Company/' => 'Live website',
 ];
 
 // Contact details: label, link, text shown
