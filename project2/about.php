@@ -3,6 +3,7 @@
 <!--
     about.php - About Us page for the Evergreen Energy website
     Author:  Rayahen Raad (Team leader), Group G03 (converted to PHP and SQL Database of Contribution Table by Marwah Nasir)
+    Innovation: live team clock across time zones (web_clock.inc, by Marwah)
     Unit:    COS10026 Web Technology Project
     Purpose: Introduces the group, its members, their roles and contributions
 -->
@@ -24,6 +25,22 @@
             font-style: italic;
             color: #2e7d46;
         }
+        .team-clock { text-align: center; margin: 1.5em 0; }
+.clock-row { display: flex; gap: 1.5em; justify-content: center; flex-wrap: wrap; }
+.clock-card {
+    background: #eef5e4;
+    border: 2px solid #7aa602;
+    border-radius: 12px;
+    padding: 1em 2em;
+    min-width: 180px;
+    color: #155b36;
+}
+.clock-card p { margin: 0.25em 0; }
+.clock-place { font-weight: bold; }
+.clock-time { font-size: 2em; font-weight: bold; }
+.clock-note { font-size: 0.9em; font-style: italic; }
+.clock-status.open { color: #2e7d46; font-weight: bold; }
+.clock-status.closed { color: #8a6d3b; }
     </style>
 </head>
 <body class="about">
@@ -35,6 +52,7 @@
     <main id="main">
         <h1>About Us</h1>
         <p class="slogan">Your Career. Our Future. One Clean Energy Future</p>
+        <?php include 'web_clock.inc'; ?>
 
         <!-- ===== Group introduction ===== -->
         <section class="group-intro" aria-labelledby="group-heading">
@@ -314,4 +332,3 @@ if (!$conn) {
     <?php include 'footer.inc'; ?>
 </body>
 </html>
-

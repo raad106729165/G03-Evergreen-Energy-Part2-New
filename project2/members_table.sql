@@ -25,6 +25,6 @@ INSERT INTO members (full_name, student_id, team_role, contribution, main_file) 
 ('Marwa Noor Nasir', '106245690', 'Team member', 'Shared header and footer, About Us page in PHP with the members table, branches table, assisted Redha',
                                                  'header.inc, footer.inc, about.php'),
 ('Hiba Imran Ahmad', '106246499', 'Team member', 'Job application page, application processing and the EOI database',
-                                                 'apply.php, process_eoi.php, eoi_table.sql'),
+                                                 'process_eoi.php, eoi_table.sql'),
 ('Zainab Umar',      '106194213', 'Team member', 'Job descriptions page, job application page and the jobs database',
                                                  'jobs.php, apply.php, jobs_table.sql');
